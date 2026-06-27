@@ -231,7 +231,7 @@ const Aboutme = ({ darkMode, toggleTheme }) => {
           <h3 className="text-2xl font-bold text-[#2de2e6] dark:text-[#00f5d4] mb-6">Về tôi</h3>
           <div className="space-y-4 text-gray-700 dark:text-gray-300">
             <p>
-              Xin chào! Tôi là Thân Thương, sinh viên năm 3 ngành Công nghệ Phần mềm tại Đại học Duy Tân. 
+              Xin chào! Tôi là Phạm Hữu Thân Thương, cử nhân Công nghệ Thông tin chuyên ngành Công nghệ Phần mềm tại Đại học Duy Tân. 
               Với niềm đam mê lập trình và thiết kế, tôi luôn tìm tòi học hỏi những công nghệ mới để phát triển bản thân.
             </p>
             <p>

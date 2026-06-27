@@ -47,7 +47,7 @@ const activities = [
     id: 1,
     icon: <FaUniversity className="text-2xl" />,
     title: "Học tập",
-    description: "Sinh viên năm 3 ngành Công nghệ phần mềm tại Đại học Duy Tân. Đang nghiên cứu về các công nghệ web hiện đại và phát triển ứng dụng di động.",
+    description: "Cử nhân Công nghệ thông tin chuyên ngành Công nghệ phần mềm tại Đại học Duy Tân. Đang nghiên cứu về các công nghệ web hiện đại và phát triển ứng dụng di động.",
     time: "2021 - Hiện tại",
     hours: "40h/tuần",
     color: "from-blue-500 to-cyan-400",
@@ -158,15 +158,13 @@ const ActivitySection = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const controls = useAnimation();
   const [ref, inView] = useInView({
-    threshold: 0.2,
-    triggerOnce: false
+    threshold: 0.05,
+    triggerOnce: true
   });
 
   useEffect(() => {
     if (inView) {
       controls.start("visible");
-    } else {
-      controls.start("hidden");
     }
   }, [controls, inView]);
 
@@ -198,9 +196,9 @@ const ActivitySection = () => {
   const itemVariants = {
     hidden: { 
       opacity: 0, 
-      y: 50,
+      y: 30,
       transition: {
-        duration: 0.5
+        duration: 0.3
       }
     },
     visible: {
@@ -208,16 +206,16 @@ const ActivitySection = () => {
       y: 0,
       transition: { 
         type: "spring",
-        stiffness: 100,
-        damping: 15,
-        duration: 0.8
+        stiffness: 160,
+        damping: 20,
+        duration: 0.4
       }
     },
     exit: {
       opacity: 0,
-      y: -50,
+      y: -20,
       transition: {
-        duration: 0.6
+        duration: 0.3
       }
     }
   };
@@ -233,8 +231,8 @@ const ActivitySection = () => {
       opacity: 1,
       transition: {
         when: "beforeChildren",
-        staggerChildren: 0.15,
-        delayChildren: 0.3
+        staggerChildren: 0.08,
+        delayChildren: 0
       }
     },
     exit: {
@@ -506,36 +504,26 @@ const ActivitySection = () => {
               <motion.div
                 key={`timeline-${index}`}
                 variants={itemVariants}
-                className={`mb-12 w-full flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}
+                className={`mb-8 w-full flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}
               >
-                <div className={`w-5/12 p-0 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 overflow-hidden ${index % 2 === 0 ? 'bg-white dark:bg-[#0d1117]' : 'bg-gray-50 dark:bg-[#161b22]'}`}>
-                  {/* Timeline image */}
-                  <div className="h-40 overflow-hidden relative">
-                    <img 
-                      src={activity.images[0]} 
-                      alt={activity.title}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className={`absolute inset-0 bg-gradient-to-r ${activity.color} opacity-40`}></div>
-                  </div>
-                  
-                  <div className="p-6">
-                    <div className="flex items-center mb-3">
-                      <div className={`p-2 rounded-lg bg-gradient-to-r ${activity.color} text-white shadow-md mr-4`}>
-                        {activity.icon}
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-bold text-gray-800 dark:text-white">{activity.title}</h4>
-                        <div className="flex items-center mt-1">
-                          <FaCalendarAlt className="text-gray-500 dark:text-gray-400 mr-2 text-sm" />
-                          <span className="text-sm text-gray-600 dark:text-gray-400">{activity.time}</span>
-                        </div>
-                      </div>
+                <div className={`w-5/12 rounded-xl shadow-md border border-gray-100 dark:border-gray-800 overflow-hidden ${index % 2 === 0 ? 'bg-white dark:bg-[#0d1117]' : 'bg-gray-50 dark:bg-[#161b22]'}`}>
+                  <div className="p-4 flex items-start gap-4">
+                    {/* Icon */}
+                    <div className={`flex-shrink-0 p-2.5 rounded-lg bg-gradient-to-r ${activity.color} text-white shadow-md`}>
+                      {activity.icon}
                     </div>
-                    <p className="text-gray-600 dark:text-gray-300 mb-3 text-sm">{activity.description}</p>
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
-                      <FaClock className="mr-1" />
-                      <span>{activity.hours}</span>
+                    {/* Text */}
+                    <div className="min-w-0">
+                      <h4 className="text-base font-bold text-gray-800 dark:text-white leading-tight">{activity.title}</h4>
+                      <div className="flex items-center gap-3 mt-1 flex-wrap">
+                        <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                          <FaCalendarAlt className="text-[10px]" /> {activity.time}
+                        </span>
+                        <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                          <FaClock className="text-[10px]" /> {activity.hours}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs text-gray-600 dark:text-gray-300 line-clamp-2">{activity.description}</p>
                     </div>
                   </div>
                 </div>

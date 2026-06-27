@@ -3,23 +3,13 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Header from "../components/Header";
 import SmartChatbot from "../components/SmartChatbot";
-import ParticleSystem from "../components/ParticleSystem";
-import SoundSystem from "../components/SoundSystem";
-import EasterEggSystem from "../components/EasterEggSystem";
-import MobileTouchSystem from "../components/MobileTouchSystem";
-import MobileEasterEggs from "../components/MobileEasterEggs";
 import { FaArrowLeft, FaRobot, FaComments, FaBrain, FaHeart } from "react-icons/fa";
 
 const Chat = ({ darkMode, toggleTheme }) => {
   const [showChat, setShowChat] = useState(false);
 
   return (
-    <MobileTouchSystem>
-      <div className="min-h-screen bg-gray-100 dark:bg-[#0d1117] text-black dark:text-white transition-colors duration-300 relative overflow-hidden">
-        <ParticleSystem theme={darkMode ? 'dark' : 'light'} />
-        <SoundSystem darkMode={darkMode} />
-        <EasterEggSystem />
-        <MobileEasterEggs />
+    <div className="min-h-screen bg-gray-100 dark:bg-[#0d1117] text-black dark:text-white transition-colors duration-300 relative overflow-hidden">
       <Header darkMode={darkMode} toggleTheme={toggleTheme} />
       
       <div className="pt-24 relative z-10">
@@ -120,7 +110,6 @@ const Chat = ({ darkMode, toggleTheme }) => {
       
       {showChat && <SmartChatbot onClose={() => setShowChat(false)} />}
     </div>
-    </MobileTouchSystem>
   );
 };
 

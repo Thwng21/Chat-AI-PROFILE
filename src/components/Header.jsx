@@ -31,7 +31,7 @@ const Header = ({ darkMode, toggleTheme }) => {
           to="/"
           className="flex items-center gap-1 transition hover:text-blue-500 dark:hover:text-green-300"
         >
-          <RiAccountPinBoxFill className="text-2xl" /> Gwouth Profile
+          <RiAccountPinBoxFill className="text-2xl" /> ThuongDev
         </Link>
       </h1>
 

@@ -123,7 +123,7 @@ const HeroSection = () => {
     </motion.div>
   );
   const handleDownloadCV = () => {
-    const cvUrl = '/cv.pdf';
+    const cvUrl = '/myCV.pdf';
     const link = document.createElement('a');
     link.href = cvUrl;
     link.download = 'PhamHuuThanThuong_CV.pdf';
@@ -164,18 +164,17 @@ const HeroSection = () => {
           </h1>
 
           <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">
-            Sinh viên ngành Công nghệ Phần mềm tại Đại học Duy Tân.
-            Chuyên về phát triển ứng dụng web với:
+            Cử nhân Công nghệ thông tin, đam mê lập trình web và phát triển các ứng dụng hiện đại. 
           </p>
 
           <ul className="grid grid-cols-2 gap-2 mb-6 text-gray-600 dark:text-gray-400">
             <li className="flex items-center">
               <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
-              ReactJS/NextJS
+              ReactJS/NextJS/React Native
             </li>
             <li className="flex items-center">
               <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
-              TailwindCSS
+              MySQL, MongoDB, PostgreSQL
             </li>
             <li className="flex items-center">
               <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
@@ -183,7 +182,7 @@ const HeroSection = () => {
             </li>
             <li className="flex items-center">
               <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
-              NodeJS
+              NodeJS(Express, NestJS...)
             </li>
           </ul>
 

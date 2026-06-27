@@ -195,15 +195,13 @@ const ProductSection = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const controls = useAnimation();
   const [ref, inView] = useInView({
-    threshold: 0.2,
-    triggerOnce: false
+    threshold: 0.05,
+    triggerOnce: true
   });
 
   useEffect(() => {
     if (inView) {
       controls.start("visible");
-    } else {
-      controls.start("hidden");
     }
   }, [controls, inView]);
 
@@ -235,9 +233,9 @@ const ProductSection = () => {
   const itemVariants = {
     hidden: { 
       opacity: 0, 
-      y: 50,
+      y: 30,
       transition: {
-        duration: 0.5
+        duration: 0.3
       }
     },
     visible: {
@@ -245,16 +243,16 @@ const ProductSection = () => {
       y: 0,
       transition: { 
         type: "spring",
-        stiffness: 100,
-        damping: 15,
-        duration: 0.8
+        stiffness: 160,
+        damping: 20,
+        duration: 0.4
       }
     },
     exit: {
       opacity: 0,
-      y: -50,
+      y: -20,
       transition: {
-        duration: 0.6
+        duration: 0.3
       }
     }
   };
@@ -270,8 +268,8 @@ const ProductSection = () => {
       opacity: 1,
       transition: {
         when: "beforeChildren",
-        staggerChildren: 0.15,
-        delayChildren: 0.3
+        staggerChildren: 0.08,
+        delayChildren: 0
       }
     },
     exit: {

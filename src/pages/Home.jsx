@@ -4,32 +4,19 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import HeroSection from "../components/HeroSection";
 import AboutSection from "../components/AboutSection";
+import Workspace3DSection from "../components/Workspace3DSection";
 import ActivitySection from "../components/ActivitySection";
 import ProductSection from "../components/ProductSection";
-import ParticleSystem from "../components/ParticleSystem";
-import SoundSystem from "../components/SoundSystem";
-import EasterEggSystem from "../components/EasterEggSystem";
-import MobileTouchSystem from "../components/MobileTouchSystem";
-import MobileEasterEggs from "../components/MobileEasterEggs";
 
 const Home = ({ darkMode, toggleTheme }) => {
   return (
-    <MobileTouchSystem>
-      <div className="min-h-screen bg-gray-100 dark:bg-[#0d1117] text-black dark:text-white transition-colors duration-300 font-sans overflow-x-hidden relative">
-        {/* Particle System Background */}
-        <ParticleSystem theme={darkMode ? 'dark' : 'light'} />
-        
-        {/* Sound System */}
-        <SoundSystem darkMode={darkMode} />
-        
-        {/* Easter Egg Systems */}
-        <EasterEggSystem />
-        <MobileEasterEggs />
-        
-        <Header darkMode={darkMode} toggleTheme={toggleTheme} />
+    <div className="min-h-screen bg-gray-100 dark:bg-[#0d1117] text-black dark:text-white transition-colors duration-300 font-sans overflow-x-hidden relative">
+      <Header darkMode={darkMode} toggleTheme={toggleTheme} />
       <div className="mt-24 relative z-10">
         <HeroSection />
+        <Workspace3DSection />
         <AboutSection />
+        
         <ActivitySection />
         <ProductSection />
 
@@ -41,9 +28,7 @@ const Home = ({ darkMode, toggleTheme }) => {
         </Link>
       </div>
       <Footer />
-  
     </div>
-    </MobileTouchSystem>
   );
 };
 
