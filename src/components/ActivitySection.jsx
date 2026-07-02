@@ -22,7 +22,7 @@ import { GiSoccerBall, GiGuitar, GiBrain } from "react-icons/gi";
 // Import hình ảnh (thay bằng đường dẫn thực tế của bạn)
 import studyImg from '../assets/bg1.jpg';
 import codingImg from '../assets/bg1.jpg';
-import designImg from '../assets/bg1.jpg';
+import designImg from '../assets/ds.png';
 import sportImg from '../assets/bg1.jpg';
 import musicImg from '../assets/bg1.jpg';
 import dba from '../assets/db.jpg';
@@ -58,7 +58,7 @@ const activities = [
       { icon: <FaCode />, text: "Tham gia CLB nghiên cứu khoa học" },
       { icon: <GiBrain />, text: "Luôn nỗ lực phát triển trên lớp" }
     ],
-    location: "Đà Nẵng, Việt Nam",
+    location: "Đà Nẵng, Việt Nam",  
     year: "2021"
   },
   {
@@ -90,7 +90,7 @@ const activities = [
     images: [designImg, codingImg, studyImg],
     details: [
       { icon: <FaPalette />, text: "Thiết kế 10+ giao diện web" },
-      { icon: <FaPalette />, text: "Sử dụng Figma, Adobe XD" },
+      { icon: <FaPalette />, text: "Sử dụng Figma, Blender" },
       { icon: <FaPalette />, text: "Nghiên cứu UX Psychology" },
       { icon: <FaPalette />, text: "Thiết kế hệ thống design token" }
     ],

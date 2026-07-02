@@ -16,7 +16,6 @@ const Home = ({ darkMode, toggleTheme }) => {
         <HeroSection />
         <Workspace3DSection />
         <AboutSection />
-        
         <ActivitySection />
         <ProductSection />
 

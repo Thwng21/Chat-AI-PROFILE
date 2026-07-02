@@ -3,6 +3,10 @@ import { useEffect, useRef } from "react";
 import { useInView } from "framer-motion";
 import avatar from "../assets/avt.png"; // Placeholder for avatar image
 import { Link } from "react-router-dom";
+import { FaReact, FaNodeJs } from "react-icons/fa";
+import { SiNextdotjs, SiPostgresql, SiThreedotjs, SiDotnet } from "react-icons/si";
+import { LuPalette } from "react-icons/lu";
+import { LuDownload, LuArrowUpRight } from "react-icons/lu";
 
 const HeroSection = () => {
   const ref = useRef(null);
@@ -16,6 +20,16 @@ const HeroSection = () => {
       controls.start({ opacity: 0, y: 50 });
     }
   }, [inView, controls]);
+
+  const skills = [
+    { icon: <FaReact />, label: "React / React Native" },
+    { icon: <SiNextdotjs />, label: "Next.js" },
+    { icon: <FaNodeJs />, label: "Node.js / NestJS" },
+    { icon: <SiPostgresql />, label: "PostgreSQL / MongoDB" },
+    { icon: <SiThreedotjs />, label: "Three.js" },
+    { icon: <SiDotnet />, label: ".NET" },
+    { icon: <LuPalette />, label: "UI/UX Design" },
+  ];
 
   // Hình ảnh chim chân thực với hiệu ứng vỗ cánh
   const RealisticBird = ({ size, top, left, delay }) => {
@@ -122,6 +136,7 @@ const HeroSection = () => {
       </svg>
     </motion.div>
   );
+
   const handleDownloadCV = () => {
     const cvUrl = '/myCV.pdf';
     const link = document.createElement('a');
@@ -156,49 +171,54 @@ const HeroSection = () => {
         className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 relative z-10"
       >
         <div className="text-center md:text-left max-w-xl">
-          <h1 className="text-3xl md:text-5xl font-extrabold text-sky-700 dark:text-[#00f5d4] mb-4 leading-tight">
-            Xin chào, tôi là <br />
+          {/* Eyebrow badge - đồng bộ với các section khác */}
+       
+
+          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-3 leading-tight">
+            Phạm Hữu{" "}
             <span className="bg-gradient-to-r from-sky-600 to-blue-600 dark:from-[#00f5d4] dark:to-[#00b4d8] bg-clip-text text-transparent">
-              Phạm Hữu Thân Thương
-            </span> 👋
+              Thân Thương
+            </span>
           </h1>
 
-          <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">
-            Cử nhân Công nghệ thông tin, đam mê lập trình web và phát triển các ứng dụng hiện đại. 
+          <p className="text-lg font-semibold text-sky-700 dark:text-sky-400 mb-4">
+            Full-stack Developer
           </p>
 
-          <ul className="grid grid-cols-2 gap-2 mb-6 text-gray-600 dark:text-gray-400">
-            <li className="flex items-center">
-              <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
-              ReactJS/NextJS/React Native
-            </li>
-            <li className="flex items-center">
-              <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
-              MySQL, MongoDB, PostgreSQL
-            </li>
-            <li className="flex items-center">
-              <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
-              UI/UX Design
-            </li>
-            <li className="flex items-center">
-              <span className="w-2 h-2 bg-sky-500 rounded-full mr-2"></span>
-              NodeJS(Express, NestJS...)
-            </li>
-          </ul>
+          <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 mb-7 leading-relaxed">
+            Cử nhân Công nghệ Phần mềm, tập trung xây dựng sản phẩm web &amp; mobile
+            hoàn chỉnh — từ thiết kế giao diện đến triển khai hệ thống backend ổn định.
+          </p>
 
-          <div className="flex gap-4 justify-center md:justify-start">
+          {/* Skill tags */}
+          <div className="flex flex-wrap gap-2 justify-center md:justify-start mb-8">
+            {skills.map((skill) => (
+              <span
+                key={skill.label}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/70 dark:bg-[#161b22] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300"
+              >
+                <span className="text-sm text-sky-500 dark:text-[#00f5d4]">{skill.icon}</span>
+                {skill.label}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-4 justify-center md:justify-start">
             <button
               onClick={handleDownloadCV}
-              className="bg-sky-600 hover:bg-sky-700 text-white px-6 py-2 rounded-full shadow transition flex items-center"
+              className="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white px-6 py-2.5 rounded-full shadow transition font-medium"
             >
-              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7m18 0l-9-9-9 9m18 0H3" />
-              </svg>
+              <LuDownload className="text-base" />
               Tải CV
             </button>
-            <button className="border border-sky-600 text-sky-600 dark:border-[#00f5d4] dark:text-[#00f5d4] hover:bg-sky-50 dark:hover:bg-sky-900/30 px-6 py-2 rounded-full shadow transition">
-              <Link to="/about" className="flex items-center"> Liên hệ</Link>
-            </button>
+
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 border border-sky-600 text-sky-600 dark:border-[#00f5d4] dark:text-[#00f5d4] hover:bg-sky-50 dark:hover:bg-sky-900/30 px-6 py-2.5 rounded-full shadow transition font-medium"
+            >
+              Liên hệ
+              <LuArrowUpRight className="text-base" />
+            </Link>
           </div>
         </div>
 

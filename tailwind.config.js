@@ -3,7 +3,9 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     fontFamily: {
-      sans: ['Inter', 'sans-serif'],
+      sans: ['"Plus Jakarta Sans"', "-apple-system", "sans-serif"], // ghi đè default
+        heading: ['"Be Vietnam Pro"', "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
     },
     extend: {
       animation: {

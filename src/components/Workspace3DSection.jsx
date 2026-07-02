@@ -1,5 +1,6 @@
 import React, { Suspense, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import { LuGlobe, LuServer, LuDatabase } from "react-icons/lu";
 import { OrbitControls, useGLTF, Html, useProgress, Center } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import { FaSync, FaSearchPlus, FaArrowsAlt } from 'react-icons/fa';
@@ -109,7 +110,9 @@ const Workspace3DSection = () => {
           
           <div className="space-y-4">
             <div className="flex gap-4 p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-white/50 dark:bg-[#161b22]/50 hover:bg-gray-100 dark:hover:bg-[#161b22] transition-colors duration-300">
-              <div className="text-2xl text-sky-500 dark:text-[#00f5d4] mt-1">🌐</div>
+              <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-xl bg-sky-100 dark:bg-sky-900/30 text-sky-500 dark:text-[#00f5d4]">
+                <LuGlobe className="text-lg" />
+              </div>
               <div>
                 <h4 className="text-base font-semibold text-gray-900 dark:text-white">Frontend Development</h4>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -119,7 +122,9 @@ const Workspace3DSection = () => {
             </div>
 
             <div className="flex gap-4 p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-white/50 dark:bg-[#161b22]/50 hover:bg-gray-100 dark:hover:bg-[#161b22] transition-colors duration-300">
-              <div className="text-2xl text-sky-500 dark:text-[#00f5d4] mt-1">⚙️</div>
+              <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-500 dark:text-emerald-400">
+                <LuServer className="text-lg" />
+              </div>
               <div>
                 <h4 className="text-base font-semibold text-gray-900 dark:text-white">Backend &amp; API</h4>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -129,7 +134,9 @@ const Workspace3DSection = () => {
             </div>
 
             <div className="flex gap-4 p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-white/50 dark:bg-[#161b22]/50 hover:bg-gray-100 dark:hover:bg-[#161b22] transition-colors duration-300">
-              <div className="text-2xl text-sky-500 dark:text-[#00f5d4] mt-1">🗄️</div>
+              <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-500 dark:text-amber-400">
+                <LuDatabase className="text-lg" />
+              </div>
               <div>
                 <h4 className="text-base font-semibold text-gray-900 dark:text-white">Database &amp; UI/UX Design</h4>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">

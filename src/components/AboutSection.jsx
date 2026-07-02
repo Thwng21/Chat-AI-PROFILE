@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
-import { useEffect } from "react";
+import { motion, useAnimation, AnimatePresence } from "framer-motion";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useInView } from "react-intersection-observer";
-import { useAnimation } from "framer-motion";
 import {
   FaGraduationCap, FaMapMarkerAlt, FaBirthdayCake,
-  FaReact, FaNodeJs, FaDatabase, FaFigma
+  FaReact, FaNodeJs, FaDatabase, FaFigma,
+  FaChevronLeft, FaChevronRight, FaExpand, FaTimes, FaPause, FaPlay
 } from "react-icons/fa";
 import {
   SiNextdotjs, SiTailwindcss, SiMongodb,
@@ -12,6 +12,23 @@ import {
 } from "react-icons/si";
 import { RiUserSmileLine } from "react-icons/ri";
 
+// --- Import ảnh cho Gallery ---
+const modules = import.meta.glob("../assets/ab*.{jpg,jpeg,png,webp}", {
+  eager: true,  
+  import: "default",
+});
+
+const activityImages = Object.entries(modules)
+  .map(([path, src]) => {
+    const match = path.match(/ab(\d+)\.\w+$/i);
+    const num = match ? parseInt(match[1], 10) : 0;
+    return { src, num, alt: `Hoạt động ${num}` };
+  })
+  .sort((a, b) => a.num - b.num);
+
+const AUTOPLAY_MS = 4000;
+
+// --- Tech Stack Data ---
 const techStacks = [
   {
     label: "Frontend",
@@ -69,6 +86,39 @@ const AboutSection = () => {
     if (inView) controls.start("visible");
   }, [controls, inView]);
 
+  // --- Gallery State ---
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const timerRef = useRef(null);
+  const total = activityImages.length;
+
+  const goTo = useCallback((next) => {
+    setIndex(((next % total) + total) % total);
+  }, [total]);
+
+  const goNext = useCallback(() => goTo(index + 1), [goTo, index]);
+  const goPrev = useCallback(() => goTo(index - 1), [goTo, index]);
+
+  // Auto-play
+  useEffect(() => {
+    if (!playing || total <= 1 || lightboxOpen) return;
+    timerRef.current = setInterval(goNext, AUTOPLAY_MS);
+    return () => clearInterval(timerRef.current);
+  }, [playing, goNext, total, lightboxOpen]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e) => {
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
+      if (e.key === "Escape") setLightboxOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxOpen, goNext, goPrev]);
+
   const fadeUp = {
     hidden: { opacity: 0, y: 28 },
     visible: (i = 0) => ({
@@ -76,6 +126,28 @@ const AboutSection = () => {
       transition: { type: "spring", stiffness: 150, damping: 20, delay: i * 0.08 }
     }),
   };
+
+  const slideVariants = {
+    enter: (dir) => ({ 
+      opacity: 0, 
+      x: dir > 0 ? 80 : -80,
+      scale: 0.95
+    }),
+    center: { 
+      opacity: 1, 
+      x: 0, 
+      scale: 1,
+      transition: { duration: 0.4, ease: "easeOut" }
+    },
+    exit: (dir) => ({ 
+      opacity: 0, 
+      x: dir > 0 ? -80 : 80,
+      scale: 0.95,
+      transition: { duration: 0.3, ease: "easeIn" }
+    }),
+  };
+
+  const current = activityImages[index];
 
   return (
     <section
@@ -219,7 +291,195 @@ const AboutSection = () => {
           </motion.div>
 
         </div>
+
+        {/* ── GALLERY SECTION ── */}
+        {total > 0 && (
+          <motion.div
+            initial="hidden"
+            animate={controls}
+            variants={fadeUp}
+            custom={5}
+            className="mt-16"
+          >
+            <div className="text-center mb-8">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-100 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-[#00f5d4] text-xs font-semibold uppercase tracking-wider font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+                Khoảnh Khắc
+              </span>
+            </div>
+
+            {/* Slider */}
+            <div className="relative w-full rounded-2xl overflow-hidden bg-gray-100 dark:bg-[#161b22] shadow-lg">
+              <div className="relative w-full pt-[70%]">
+                <AnimatePresence initial={false} mode="wait">
+                  <motion.img
+                    key={current.src}
+                    src={current.src}
+                    alt={current.alt}
+                    custom={1}
+                    variants={slideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    className="absolute inset-0 w-full h-full object-cover bg-gray-50 dark:bg-[#0d1117] cursor-pointer"
+                    onClick={() => setLightboxOpen(true)}
+                    onError={(e) => {
+                      console.error("Lỗi load ảnh:", current.src);
+                      e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='%23999' text-anchor='middle'%3EKhông tìm thấy ảnh%3C/text%3E%3C/svg%3E";
+                    }}
+                  />
+                </AnimatePresence>
+              </div>
+
+              {/* Controls */}
+              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      aria-label="Previous"
+                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                    >
+                      <FaChevronLeft size={16} />
+                    </button>
+                    
+                    <div className="flex items-center gap-1.5">
+                      {activityImages.map((_, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => goTo(i)}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            i === index
+                              ? "w-7 bg-white"
+                              : "w-1.5 bg-white/40 hover:bg-white/60"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      aria-label="Next"
+                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                    >
+                      <FaChevronRight size={16} />
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPlaying(!playing)}
+                      aria-label={playing ? "Pause" : "Play"}
+                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                    >
+                      {playing ? <FaPause size={14} /> : <FaPlay size={14} />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxOpen(true)}
+                      aria-label="Expand"
+                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                    >
+                      <FaExpand size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Counter */}
+              <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-xs font-mono">
+                {String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+              </div>
+            </div>
+
+            {/* Thumbnails */}
+            <div className="mt-4 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+              {activityImages.map((img, i) => (
+                <button
+                  key={img.src}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  className={`relative flex-shrink-0 w-16 h-12 rounded-lg overflow-hidden transition-all duration-200 ${
+                    i === index
+                      ? "ring-2 ring-blue-500 dark:ring-[#00f5d4] ring-offset-2 ring-offset-white dark:ring-offset-[#0d1117]"
+                      : "opacity-60 hover:opacity-100"
+                  }`}
+                >
+                  <img 
+                    src={img.src} 
+                    alt={img.alt} 
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23f0f0f0'/%3E%3Ctext x='50' y='55' font-family='Arial' font-size='12' fill='%23999' text-anchor='middle'%3E?%3C/text%3E%3C/svg%3E";
+                    }}
+                  />
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
+            onClick={() => setLightboxOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              className="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all hover:scale-110"
+            >
+              <FaTimes size={24} />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); goPrev(); }}
+              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all hover:scale-110"
+            >
+              <FaChevronLeft size={24} />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); goNext(); }}
+              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all hover:scale-110"
+            >
+              <FaChevronRight size={24} />
+            </button>
+
+            <motion.img
+              key={current.src}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.25 }}
+              src={current.src}
+              alt={current.alt}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
+              onError={(e) => {
+                e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23333'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='%23999' text-anchor='middle'%3ELỗi tải ảnh%3C/text%3E%3C/svg%3E";
+              }}
+            />
+
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm text-white text-sm font-mono">
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
