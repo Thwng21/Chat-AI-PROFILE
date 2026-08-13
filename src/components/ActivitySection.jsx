@@ -50,7 +50,7 @@ const activities = [
     description: "Cử nhân Công nghệ thông tin chuyên ngành Công nghệ phần mềm tại Đại học Duy Tân. Đang nghiên cứu về các công nghệ web hiện đại và phát triển ứng dụng di động.",
     time: "2021 - Hiện tại",
     hours: "40h/tuần",
-    color: "from-blue-500 to-cyan-400",
+    color: "from-stone-700 to-stone-500",
     images: [hoc1, hoc2, hoc3, hoc4, hoc5],
     details: [
       { icon: <FaGraduationCap />, text: "Đại học Duy Tân - Công nghệ phần mềm" },
@@ -68,7 +68,7 @@ const activities = [
     description: "Phát triển ứng dụng web với ReactJS, TailwindCSS và các công nghệ hiện đại. Có kinh nghiệm xây dựng các ứng dụng fullstack.",
     time: "2022 - Hiện tại",
     hours: "15h/1 ngày",
-    color: "from-purple-500 to-pink-500",
+    color: "from-stone-700 to-stone-500",
     images: [laptrinh1, laptrinh3, laptrinh4, laptrinh5, laptrinh6],
     details: [
       { icon: <FaCode />, text: "Thành thạo ReactJS, NextJS" },
@@ -86,7 +86,7 @@ const activities = [
     description: "Tạo giao diện người dùng đẹp mắt và trải nghiệm tối ưu. Quan tâm đến psychology trong thiết kế.",
     time: "2021 - Hiện tại",
     hours: "15h/tuần",
-    color: "from-amber-500 to-orange-500",
+    color: "from-stone-700 to-stone-500",
     images: [designImg, codingImg, studyImg],
     details: [
       { icon: <FaPalette />, text: "Thiết kế 10+ giao diện web" },
@@ -104,11 +104,9 @@ const activities = [
     description: "Đá bóng, chơi bóng chuyền để rèn luyện sức khỏe và tinh thần đồng đội. Hoạt động thể chất giúp tôi cân bằng cuộc sống.",
     time: "Thứ 3,5,7 hàng tuần",
     hours: "8h/tuần",
-    color: "from-emerald-500 to-teal-400",
+    color: "from-stone-700 to-stone-500",
     images: [sportImg, dba],
     details: [
-      { icon: <GiSoccerBall />, text: "Đội trưởng đội bóng đá phòng" },
-      { icon: <GiSoccerBall />, text: "Giải nhì bóng chuyền sinh viên" },
       { icon: <GiSoccerBall />, text: "Chạy bộ 5km mỗi sáng" },
       { icon: <GiSoccerBall />, text: "Yoga để tăng độ dẻo dai" }
     ],
@@ -127,10 +125,9 @@ const activities = [
     details: [
       { icon: <GiGuitar />, text: "Chơi guitar được 4 năm" },
       { icon: <GiGuitar />, text: "Thành viên CLB âm nhạc" },
-      { icon: <GiGuitar />, text: "Biểu diễn tại các sự kiện trường" },
-      { icon: <GiGuitar />, text: "Sáng tác 3 bài hát" }
+      { icon: <GiGuitar />, text: "Sáng tác 2 bài hát" }
     ],
-    location: "CLB Âm nhạc ĐH Duy Tân",
+    location: "anywhere",
     year: "2018"
   },
   {
@@ -284,12 +281,12 @@ const ActivitySection = () => {
       animate={controls}
       exit="exit"
       variants={containerVariants}
-      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white dark:from-[#161b22] dark:to-[#0d1117] overflow-hidden"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#f7f7f5] dark:bg-[#111827] border-y border-stone-200 dark:border-stone-700 overflow-hidden"
     >
       {/* Decorative elements */}
       <div className="absolute inset-0 overflow-hidden opacity-10">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#2de2e6] rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20"></div>
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#00f5d4] rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20"></div>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-stone-400 rounded-full mix-blend-multiply filter blur-3xl opacity-25 dark:opacity-15"></div>
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-stone-500 rounded-full mix-blend-multiply filter blur-3xl opacity-25 dark:opacity-15"></div>
       </div>
 
       <div className="relative max-w-7xl mx-auto">
@@ -299,12 +296,12 @@ const ActivitySection = () => {
           className="text-center mb-16 px-4"
         >
           <motion.h2 
-            className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] dark:from-[#00f5d4] dark:to-[#2de2e6] mb-4"
+            className="text-4xl md:text-5xl font-bold text-stone-900 dark:text-stone-100 mb-4"
           >
             Hoạt động & Sở thích
           </motion.h2>
           <motion.p 
-            className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
+            className="text-xl text-stone-600 dark:text-stone-300 max-w-2xl mx-auto"
           >
             Những điều tạo nên phong cách và cá tính của tôi
           </motion.p>
@@ -319,7 +316,7 @@ const ActivitySection = () => {
               whileHover="hover"
               initial="hidden"
               animate="visible"
-              className="relative bg-white dark:bg-[#0d1117] rounded-2xl shadow-lg overflow-hidden border border-gray-100 dark:border-gray-800 transition-all duration-300 group cursor-pointer"
+              className="relative bg-white dark:bg-[#161b22] rounded-2xl shadow-lg overflow-hidden border border-stone-200 dark:border-stone-700 transition-all duration-300 group cursor-pointer"
               onClick={() => openModal(activity)}
             >
               {/* Image section */}
@@ -333,7 +330,7 @@ const ActivitySection = () => {
               </div>
 
               {/* Icon badge */}
-              <div className="absolute top-36 left-6 p-3 rounded-xl bg-white dark:bg-[#0d1117] shadow-lg border border-gray-200 dark:border-gray-700">
+              <div className="absolute top-36 left-6 p-3 rounded-xl bg-white dark:bg-[#0d1117] shadow-lg border border-stone-200 dark:border-stone-700">
                 <div className={`p-2 rounded-lg bg-gradient-to-r ${activity.color} text-white`}>
                   {activity.icon}
                 </div>
@@ -341,10 +338,10 @@ const ActivitySection = () => {
 
               {/* Content */}
               <div className="p-6 pt-10">
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
+                <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100 mb-2">
                   {activity.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
+                <p className="text-stone-600 dark:text-stone-300 text-sm mb-4 line-clamp-2">
                   {activity.description}
                 </p>
 
@@ -352,12 +349,12 @@ const ActivitySection = () => {
                 <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
                   <div className="flex justify-between items-center">
                     <div className="flex items-center">
-                      <FaCalendarAlt className="text-gray-500 dark:text-gray-400 mr-2 text-sm" />
-                      <span className="text-xs text-gray-600 dark:text-gray-400">{activity.time}</span>
+                      <FaCalendarAlt className="text-stone-600 dark:text-stone-300 mr-2 text-sm" />
+                      <span className="text-xs text-stone-600 dark:text-stone-300">{activity.time}</span>
                     </div>
                     <div className="flex items-center">
-                      <FaClock className="text-gray-500 dark:text-gray-400 mr-2 text-sm" />
-                      <span className="text-xs text-gray-600 dark:text-gray-400">{activity.hours}</span>
+                      <FaClock className="text-stone-600 dark:text-stone-300 mr-2 text-sm" />
+                      <span className="text-xs text-stone-600 dark:text-stone-300">{activity.hours}</span>
                     </div>
                   </div>
                 </div>
@@ -438,7 +435,7 @@ const ActivitySection = () => {
                     <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
                       {selectedActivity.title}
                     </h2>
-                    <div className="flex items-center mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center mt-1 text-sm text-gray-500 dark:text-stone-300">
                       <FaMapMarkerAlt className="mr-1" />
                       <span>{selectedActivity.location}</span>
                     </div>
@@ -464,11 +461,11 @@ const ActivitySection = () => {
                 {/* Thời gian và giờ */}
                 <div className="flex flex-wrap justify-between items-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
                   <div className="flex items-center mb-2 sm:mb-0">
-                    <FaCalendarAlt className="text-gray-500 dark:text-gray-400 mr-2" />
+                    <FaCalendarAlt className="text-gray-500 dark:text-stone-300 mr-2" />
                     <span className="text-gray-700 dark:text-gray-300">{selectedActivity.time}</span>
                   </div>
                   <div className="flex items-center">
-                    <FaClock className="text-gray-500 dark:text-gray-400 mr-2" />
+                    <FaClock className="text-gray-500 dark:text-stone-300 mr-2" />
                     <span className="text-gray-700 dark:text-gray-300">{selectedActivity.hours}</span>
                   </div>
                 </div>
@@ -484,7 +481,7 @@ const ActivitySection = () => {
             className="text-center mb-12 px-4"
           >
             <motion.h3 
-              className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] dark:from-[#00f5d4] dark:to-[#2de2e6] mb-2"
+              className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-stone-700 to-stone-500 dark:from-stone-200 dark:to-stone-400 mb-2"
             >
               Dòng thời gian
             </motion.h3>
@@ -497,7 +494,7 @@ const ActivitySection = () => {
 
           <div className="relative px-4">
             {/* Timeline line */}
-            <div className="absolute left-1/2 h-full w-1 bg-gradient-to-b from-[#2de2e6] to-[#00f5d4] transform -translate-x-1/2"></div>
+            <div className="absolute left-1/2 h-full w-1 bg-gradient-to-b from-stone-500 to-stone-300 dark:from-stone-300 dark:to-stone-500 transform -translate-x-1/2"></div>
 
             {/* Timeline items */}
             {activities.map((activity, index) => (
@@ -516,10 +513,10 @@ const ActivitySection = () => {
                     <div className="min-w-0">
                       <h4 className="text-base font-bold text-gray-800 dark:text-white leading-tight">{activity.title}</h4>
                       <div className="flex items-center gap-3 mt-1 flex-wrap">
-                        <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                        <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-stone-300">
                           <FaCalendarAlt className="text-[10px]" /> {activity.time}
                         </span>
-                        <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                        <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-stone-300">
                           <FaClock className="text-[10px]" /> {activity.hours}
                         </span>
                       </div>

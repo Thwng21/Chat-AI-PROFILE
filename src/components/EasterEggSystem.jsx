@@ -422,7 +422,7 @@ const EasterEggSystem = () => {
                     <p className="text-sm text-gray-600 dark:text-gray-300">
                       {currentEgg.description}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-xs text-gray-500 dark:text-stone-300 mt-1">
                       🎁 {currentEgg.reward}
                     </p>
                   </div>
@@ -516,11 +516,11 @@ const EasterEggSystem = () => {
                     <p className={`text-sm font-medium ${
                       discoveredEggs.has(key) 
                         ? 'text-gray-800 dark:text-white' 
-                        : 'text-gray-500 dark:text-gray-400'
+                        : 'text-gray-500 dark:text-stone-300'
                     }`}>
                       {discoveredEggs.has(key) ? egg.title : '???'}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                    <p className="text-xs text-gray-500 dark:text-stone-300">
                       {discoveredEggs.has(key) ? egg.reward : 'Locked'}
                     </p>
                   </div>
@@ -532,7 +532,7 @@ const EasterEggSystem = () => {
             </div>
             
             <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700 text-center">
-              <p className="text-xs text-gray-600 dark:text-gray-400">
+              <p className="text-xs text-gray-600 dark:text-stone-300">
                 Khám phá thêm những bí mật ẩn giấu! 🕵️‍♂️
               </p>
             </div>

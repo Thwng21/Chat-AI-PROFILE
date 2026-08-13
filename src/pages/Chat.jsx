@@ -9,7 +9,7 @@ const Chat = ({ darkMode, toggleTheme }) => {
   const [showChat, setShowChat] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-[#0d1117] text-black dark:text-white transition-colors duration-300 relative overflow-hidden">
+    <div className="min-h-screen bg-[#f5f5f3] dark:bg-[#111827] text-black dark:text-white transition-colors duration-300 relative overflow-hidden">
       <Header darkMode={darkMode} toggleTheme={toggleTheme} />
       
       <div className="pt-24 relative z-10">
@@ -24,7 +24,7 @@ const Chat = ({ darkMode, toggleTheme }) => {
             transition={{ type: "spring", stiffness: 100, delay: 0.2 }}
             className="mb-8"
           >
-            <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] rounded-full shadow-2xl shadow-cyan-500/30">
+            <div className="inline-flex items-center justify-center w-24 h-24 bg-stone-900 rounded-full shadow-xl shadow-stone-300">
               <FaBrain className="text-4xl text-white" />
             </div>
           </motion.div>
@@ -33,7 +33,7 @@ const Chat = ({ darkMode, toggleTheme }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] mb-6"
+            className="text-5xl md:text-7xl font-bold text-stone-900 dark:text-stone-100 mb-6"
           >
             Trò Chuyện Với AI
           </motion.h1>
@@ -42,9 +42,9 @@ const Chat = ({ darkMode, toggleTheme }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8"
+            className="text-xl text-stone-600 dark:text-stone-300 max-w-2xl mx-auto mb-8"
           >
-            Khám phá thế giới của <span className="font-bold text-[#2de2e6]">Thân Thương</span> thông qua cuộc trò chuyện với AI assistant thông minh!
+            Khám phá thế giới của <span className="font-bold text-stone-900 dark:text-stone-100">Thân Thương</span> thông qua cuộc trò chuyện với AI assistant thông minh!
           </motion.p>
           
           <motion.div
@@ -53,26 +53,26 @@ const Chat = ({ darkMode, toggleTheme }) => {
             transition={{ delay: 0.8 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12"
           >
-            <div className="bg-white/10 dark:bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/20 dark:border-gray-700">
-              <FaRobot className="text-3xl text-[#2de2e6] mb-4 mx-auto" />
-              <h3 className="font-bold text-lg mb-2">4 Tính Cách AI</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="bg-white/90 dark:bg-[#1f2937] backdrop-blur-sm rounded-2xl p-6 border border-stone-200 dark:border-stone-700 shadow-sm">
+              <FaRobot className="text-3xl text-stone-800 dark:text-stone-100 mb-4 mx-auto" />
+              <h3 className="font-bold text-lg mb-2 text-stone-900 dark:text-stone-100">4 Tính Cách AI</h3>
+              <p className="text-sm text-stone-600 dark:text-stone-300">
                 Thân thiện, Sáng tạo, Kỹ thuật, Sinh viên
               </p>
             </div>
             
-            <div className="bg-white/10 dark:bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/20 dark:border-gray-700">
-              <FaComments className="text-3xl text-[#00f5d4] mb-4 mx-auto" />
-              <h3 className="font-bold text-lg mb-2">Voice Input</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="bg-white/90 dark:bg-[#1f2937] backdrop-blur-sm rounded-2xl p-6 border border-stone-200 dark:border-stone-700 shadow-sm">
+              <FaComments className="text-3xl text-stone-800 dark:text-stone-100 mb-4 mx-auto" />
+              <h3 className="font-bold text-lg mb-2 text-stone-900 dark:text-stone-100">Voice Input</h3>
+              <p className="text-sm text-stone-600 dark:text-stone-300">
                 Nói chuyện bằng giọng nói và nghe AI trả lời
               </p>
             </div>
             
-            <div className="bg-white/10 dark:bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/20 dark:border-gray-700">
-              <FaHeart className="text-3xl text-[#ff6b6b] mb-4 mx-auto" />
-              <h3 className="font-bold text-lg mb-2">Cá Nhân Hóa</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="bg-white/90 dark:bg-[#1f2937] backdrop-blur-sm rounded-2xl p-6 border border-stone-200 dark:border-stone-700 shadow-sm">
+              <FaHeart className="text-3xl text-stone-700 dark:text-stone-100 mb-4 mx-auto" />
+              <h3 className="font-bold text-lg mb-2 text-stone-900 dark:text-stone-100">Cá Nhân Hóa</h3>
+              <p className="text-sm text-stone-600 dark:text-stone-300">
                 AI hiểu sâu về Thân Thương và trả lời chính xác
               </p>
             </div>
@@ -85,7 +85,7 @@ const Chat = ({ darkMode, toggleTheme }) => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowChat(true)}
-            className="inline-flex items-center space-x-3 bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] text-black font-bold py-4 px-8 rounded-2xl shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all duration-300"
+            className="inline-flex items-center space-x-3 bg-stone-900 text-white font-bold py-4 px-8 rounded-2xl shadow-xl shadow-stone-300 hover:bg-stone-700 transition-all duration-300"
           >
             <FaRobot className="text-xl" />
             <span className="text-lg">Bắt Đầu Trò Chuyện</span>
@@ -100,7 +100,7 @@ const Chat = ({ darkMode, toggleTheme }) => {
         >
           <Link
             to="/"
-            className="inline-flex items-center space-x-2 bg-white/10 dark:bg-white/5 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 dark:border-gray-700 hover:bg-white/20 dark:hover:bg-white/10 transition-all duration-300"
+            className="inline-flex items-center space-x-2 bg-white/90 dark:bg-[#1f2937] backdrop-blur-sm px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-800 transition-all duration-300 text-stone-800 dark:text-stone-100"
           >
             <FaArrowLeft className="text-sm" />
             <span className="text-sm font-medium">Về Trang Chủ</span>

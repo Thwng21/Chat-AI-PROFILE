@@ -433,7 +433,7 @@ const MobileEasterEggs = () => {
                     <p className="text-sm text-gray-600 dark:text-gray-300">
                       {currentEgg.description}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-xs text-gray-500 dark:text-stone-300 mt-1">
                       🎁 {currentEgg.reward}
                     </p>
                   </div>

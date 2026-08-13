@@ -229,10 +229,10 @@ const SmartChatbot = ({ onClose }) => {
       initial={{ opacity: 0, scale: 0.9, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9, y: 20 }}
-      className="fixed inset-4 md:inset-8 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-2xl shadow-2xl z-50 border border-gray-200 dark:border-gray-700 overflow-hidden"
+      className="fixed inset-4 md:inset-8 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl z-50 border border-stone-200 overflow-hidden"
     >
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] p-4 text-white">
+      <div className="bg-stone-900 p-4 text-white">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
@@ -257,7 +257,7 @@ const SmartChatbot = ({ onClose }) => {
                     onClick={() => setChatPersonality(key)}
                     className={`p-2 rounded-lg transition-all ${
                       chatPersonality === key 
-                        ? 'bg-white/30 text-white' 
+                        ? 'bg-white/20 text-white' 
                         : 'bg-white/10 text-white/70 hover:bg-white/20'
                     }`}
                     title={personality.name}
@@ -294,8 +294,8 @@ const SmartChatbot = ({ onClose }) => {
                 {/* Avatar */}
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
                   message.type === 'user' 
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-500' 
-                    : `bg-gradient-to-r ${personalities[chatPersonality].color}`
+                    ? 'bg-stone-900' 
+                    : 'bg-stone-700'
                 }`}>
                   {message.type === 'user' ? (
                     <FaUser className="text-white text-sm" />
@@ -307,8 +307,8 @@ const SmartChatbot = ({ onClose }) => {
                 {/* Message Bubble */}
                 <div className={`p-3 rounded-2xl ${
                   message.type === 'user'
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200'
+                    ? 'bg-stone-900 text-white'
+                    : 'bg-stone-100 text-stone-800'
                 }`}>
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                   <div className="flex items-center justify-between mt-2">
@@ -342,10 +342,10 @@ const SmartChatbot = ({ onClose }) => {
             className="flex justify-start"
           >
             <div className="flex items-center space-x-2">
-              <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${personalities[chatPersonality].color} flex items-center justify-center`}>
+              <div className="w-8 h-8 rounded-full bg-stone-700 flex items-center justify-center">
                 <PersonalityIcon className="text-white text-sm" />
               </div>
-              <div className="bg-gray-100 dark:bg-gray-800 p-3 rounded-2xl">
+              <div className="bg-stone-100 p-3 rounded-2xl">
                 <div className="flex space-x-1">
                   {[0, 1, 2].map((i) => (
                     <motion.div
@@ -372,8 +372,8 @@ const SmartChatbot = ({ onClose }) => {
             disabled={isListening}
             className={`p-2 rounded-lg transition-colors ${
               isListening 
-                ? 'bg-red-500 text-white animate-pulse' 
-                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                ? 'bg-stone-900 text-white animate-pulse' 
+                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
             }`}
             title="Nói để nhập văn bản"
           >
@@ -386,7 +386,7 @@ const SmartChatbot = ({ onClose }) => {
             onChange={(e) => setInputValue(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleSend()}
             placeholder="Nhập tin nhắn của bạn..."
-            className="flex-1 p-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2de2e6]"
+            className="flex-1 p-2 border border-stone-200 rounded-lg bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500"
           />
           
           <motion.button
@@ -394,7 +394,7 @@ const SmartChatbot = ({ onClose }) => {
             whileTap={{ scale: 0.95 }}
             onClick={handleSend}
             disabled={!inputValue.trim() || isTyping}
-            className="p-2 bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] text-white rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="p-2 bg-stone-900 text-white rounded-lg hover:bg-stone-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <FaPaperPlane />
           </motion.button>
@@ -407,7 +407,7 @@ const SmartChatbot = ({ onClose }) => {
               key={action}
               whileHover={{ scale: 1.05 }}
               onClick={() => setInputValue(action)}
-              className="px-3 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              className="px-3 py-1 text-xs bg-stone-100 text-stone-600 rounded-full hover:bg-stone-200 transition-colors"
             >
               {action}
             </motion.button>

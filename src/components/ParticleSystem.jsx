@@ -407,7 +407,7 @@ const ParticleSystem = ({ theme = 'dark' }) => {
       >
         <div className={`w-4 h-4 rounded-full transition-all duration-300 ${
           isActive 
-            ? 'bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] shadow-lg shadow-cyan-500/50' 
+            ? 'bg-gradient-to-r from-stone-400 to-stone-600 shadow-lg shadow-stone-500/30' 
             : 'bg-gray-400'
         }`} />
       </motion.button>
@@ -466,7 +466,7 @@ const ParticleSystem = ({ theme = 'dark' }) => {
                 }
               }
             }}
-            className="p-3 bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+            className="p-3 bg-gradient-to-r from-stone-500 to-stone-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
             title="Tạo hiệu ứng lắc"
           >
             <span className="text-lg">📳</span>

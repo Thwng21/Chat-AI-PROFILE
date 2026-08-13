@@ -302,7 +302,7 @@ const MobileTouchSystem = ({ children }) => {
             <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">
               📱 Mobile Touch Guide
             </h4>
-            <div className="space-y-1 text-xs text-gray-600 dark:text-gray-400">
+            <div className="space-y-1 text-xs text-gray-600 dark:text-stone-300">
               <p>👆 Tap: Tạo hiệu ứng</p>
               <p>👈 Swipe: Di chuyển nhanh</p>
               <p>👇 Long press: Giữ 0.5s</p>

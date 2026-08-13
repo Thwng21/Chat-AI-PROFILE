@@ -71,19 +71,19 @@ const HeroSection = () => {
         >
           <path
             d="M256 256c0-70.7-57.3-128-128-128S0 185.3 0 256s57.3 128 128 128s128-57.3 128-128z"
-            fill="#4f46e5"
-            className="dark:fill-[#00b4d8]"
+            fill="#d6d3d1"
+            className="dark:fill-[#a8a29e]"
           />
           <path
             d="M0 256c0-20 10-40 30-50s40-10 50 10s10 40-10 50s-40 10-50-10z"
-            fill="#4338ca"
-            className="dark:fill-[#0088a8]"
+            fill="#a8a29e"
+            className="dark:fill-[#78716c]"
             transform="translate(-30,0)"
           />
           <motion.path
             d="M150 200c-20-20-40-30-70-20s-40 30-30 60s40 50 70 40s40-50 30-80z"
-            fill="#6366f1"
-            className="dark:fill-[#00d5ff]"
+            fill="#e7e5e4"
+            className="dark:fill-[#d6d3d1]"
             variants={wingVariants}
             animate="flap"
             transform-origin="center"
@@ -92,7 +92,7 @@ const HeroSection = () => {
           <circle cx="200" cy="220" r="5" fill="black" />
           <path
             d="M220 230c10-5 20-5 30 0s10 15 0 20s-20 5-30 0s-10-15 0-20z"
-            fill="#f59e0b"
+            fill="#78716c"
           />
         </svg>
       </motion.div>
@@ -150,7 +150,7 @@ const HeroSection = () => {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden py-20 px-6 md:px-12 bg-gradient-to-br from-sky-100 to-sky-200 dark:from-[#0d1117] dark:to-[#1a1f2e]"
+      className="relative overflow-hidden py-20 px-6 md:px-12 bg-[#f5f5f3] dark:bg-[#111827] border-b border-stone-200 dark:border-stone-700"
     >
       {/* Background elements - Mây và chim PHÍA SAU */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
@@ -174,18 +174,18 @@ const HeroSection = () => {
           {/* Eyebrow badge - đồng bộ với các section khác */}
        
 
-          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-3 leading-tight">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-stone-900 dark:text-stone-100 mb-3 leading-tight">
             Phạm Hữu{" "}
-            <span className="bg-gradient-to-r from-sky-600 to-blue-600 dark:from-[#00f5d4] dark:to-[#00b4d8] bg-clip-text text-transparent">
+            <span className="text-stone-700 dark:text-stone-300">
               Thân Thương
             </span>
           </h1>
 
-          <p className="text-lg font-semibold text-sky-700 dark:text-sky-400 mb-4">
+          <p className="text-lg font-semibold text-stone-600 dark:text-stone-300 mb-4 tracking-[0.08em] uppercase text-xs">
             Full-stack Developer
           </p>
 
-          <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 mb-7 leading-relaxed">
+          <p className="text-base md:text-lg text-stone-700 dark:text-stone-300 mb-7 leading-relaxed max-w-xl">
             Cử nhân Công nghệ Phần mềm, tập trung xây dựng sản phẩm web &amp; mobile
             hoàn chỉnh — từ thiết kế giao diện đến triển khai hệ thống backend ổn định.
           </p>
@@ -195,9 +195,9 @@ const HeroSection = () => {
             {skills.map((skill) => (
               <span
                 key={skill.label}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/70 dark:bg-[#161b22] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-[#1f2937] border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 shadow-sm"
               >
-                <span className="text-sm text-sky-500 dark:text-[#00f5d4]">{skill.icon}</span>
+                <span className="text-sm text-stone-700 dark:text-stone-200">{skill.icon}</span>
                 {skill.label}
               </span>
             ))}
@@ -206,7 +206,7 @@ const HeroSection = () => {
           <div className="flex flex-wrap gap-4 justify-center md:justify-start">
             <button
               onClick={handleDownloadCV}
-              className="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white px-6 py-2.5 rounded-full shadow transition font-medium"
+              className="inline-flex items-center gap-2 bg-stone-900 dark:bg-stone-100 dark:text-stone-900 hover:bg-stone-700 dark:hover:bg-stone-200 text-white px-6 py-2.5 rounded-full shadow transition font-medium"
             >
               <LuDownload className="text-base" />
               Tải CV
@@ -214,7 +214,7 @@ const HeroSection = () => {
 
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 border border-sky-600 text-sky-600 dark:border-[#00f5d4] dark:text-[#00f5d4] hover:bg-sky-50 dark:hover:bg-sky-900/30 px-6 py-2.5 rounded-full shadow transition font-medium"
+              className="inline-flex items-center gap-2 border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 px-6 py-2.5 rounded-full shadow-sm transition font-medium"
             >
               Liên hệ
               <LuArrowUpRight className="text-base" />
@@ -229,12 +229,12 @@ const HeroSection = () => {
           className="relative"
         >
           {/* Avatar placeholder - có thể thay bằng ảnh thực */}
-          <div className="w-100 h-64 md:w-80 md:h-80 rounded-full shadow-xl bg-gradient-to-br from-sky-400 to-blue-500 dark:from-[#00f5d4] dark:to-[#00b4d8] border-4 border-sky-400 dark:border-[#00f5d4] animate-avatar-float flex items-center justify-center">
+          <div className="w-100 h-64 md:w-80 md:h-80 rounded-full shadow-xl bg-gradient-to-br from-stone-200 to-stone-300 dark:from-stone-700 dark:to-stone-800 border-4 border-stone-300 dark:border-stone-600 animate-avatar-float flex items-center justify-center">
             <span className="text-6xl font-bold text-white">
               <img src={avatar} alt="Avatar" className="w-[400px] h-[460px] rounded-full object-cover" />
             </span>
           </div>
-          <div className="absolute -bottom-2 -right-2 bg-white dark:bg-gray-800 px-3 py-1 rounded-full shadow-md border border-sky-200 dark:border-gray-700 text-sm font-medium text-sky-700 dark:text-[#00f5d4]">
+          <div className="absolute -bottom-2 -right-2 bg-white dark:bg-[#1f2937] px-3 py-1 rounded-full shadow-md border border-stone-200 dark:border-stone-600 text-sm font-medium text-stone-700 dark:text-stone-200">
             Developer
           </div>
         </motion.div>

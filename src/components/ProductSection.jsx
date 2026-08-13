@@ -15,18 +15,24 @@ import {
   FaCalendarCheck,
   FaTasks
 } from "react-icons/fa";
-import { SiTailwindcss, SiReact, SiNextdotjs, SiNodedotjs } from "react-icons/si";
+import { SiTailwindcss, SiReact, SiNextdotjs, SiNodedotjs, SiNestjs, SiPostgresql } from "react-icons/si";
 
 // Import hình ảnh (thay bằng đường dẫn thực tế của bạn)
 import portfolioImg from '../assets/bg1.jpg';
 import chatAIImg from '../assets/bg1.jpg';
 import mobileUIImg from '../assets/bg1.jpg';
+import goparkImg from '../assets/pra6.png';
+import vanxequanImg from '../assets/pra7.png';
 
 import prd1 from "../assets/pra1.png";
 import prd2 from "../assets/pra2.png";
 import prd3 from "../assets/pra3.png";
 import prd4 from "../assets/pra4.png";
 import prd5 from "../assets/pra5.png";
+import prd6 from "../assets/pra6.png";
+import prd7 from "../assets/pra7.png";
+import prd8 from "../assets/pra8.png";
+import prd9 from "../assets/pra9.png";
 
 const products = [
   {
@@ -38,7 +44,7 @@ const products = [
     link: "#",
     github: "#",
     images: [prd1, prd2, prd3, prd4, prd5],
-    color: "from-blue-500 to-cyan-400",
+    color: "from-stone-700 to-stone-500",
     techStack: [
       { icon: <SiReact className="text-xl" />, name: "ReactJS" },
       { icon: <SiTailwindcss className="text-xl" />, name: "TailwindCSS" },
@@ -83,15 +89,15 @@ const products = [
     ]
   },
   {
-    id: 2,
+    id: 4,
     icon: <FaCode className="text-2xl" />,
     title: "Ứng dụng Chat AI",
     description: "Trợ lý AI thông minh có thể phản hồi theo dữ liệu cá nhân, tích hợp Claude API thông qua OpenRouter với giao diện chat tương tự ChatGPT.",
     shortDescription: "AI Assistant với Claude API",
     link: "#",
     github: "#",
-    images: [chatAIImg, portfolioImg, mobileUIImg],
-    color: "from-purple-500 to-pink-500",
+    images: [chatAIImg, portfolioImg, mobileUIImg, ],
+    color: "from-stone-700 to-stone-500",
     techStack: [
       { icon: <SiReact className="text-xl" />, name: "ReactJS" },
       { icon: <SiNodedotjs className="text-xl" />, name: "Node.js" },
@@ -136,7 +142,7 @@ const products = [
     ]
   },
   {
-    id: 3,
+    id: 5,
     icon: <FaMobileAlt className="text-2xl" />,
     title: "Giao diện Mobile App",
     description: "Thiết kế UI mobile đầu tiên tập trung vào trải nghiệm người dười với phong cách tối giản, animation mượt mà và micro-interactions.",
@@ -144,7 +150,7 @@ const products = [
     link: "#",
     github: "#",
     images: [mobileUIImg, chatAIImg, portfolioImg],
-    color: "from-amber-500 to-orange-500",
+    color: "from-stone-700 to-stone-500",
     techStack: [
       { icon: <SiReact className="text-xl" />, name: "React Native" },
       { icon: <FaMobileAlt className="text-xl" />, name: "Figma" },
@@ -187,7 +193,120 @@ const products = [
         ]
       }
     ]
+  },
+  {
+    id: 2,
+    icon: <FaGlobe className="text-2xl" />,
+    title: "GOPARK",
+    description: "Nền tảng đặt bãi đỗ xe thông minh, giúp người dùng tìm bãi trống theo khu vực, đặt chỗ nhanh và theo dõi trạng thái vào/ra theo thời gian thực.",
+    shortDescription: "Website đặt bãi đỗ xe thông minh",
+    link: "https://gopark.id.vn",
+    github: "#",
+    images: [goparkImg, prd7, prd8, prd9],
+    color: "from-stone-700 to-stone-500",
+    techStack: [
+      { icon: <SiNextdotjs className="text-xl" />, name: "Next.js" },
+      { icon: <SiNestjs className="text-xl" />, name: "NestJS" },
+      { icon: <SiPostgresql className="text-xl" />, name: "PostgreSQL" },
+      { icon: <FaServer className="text-xl" />, name: "REST API" }
+    ],
+    features: [
+      "Tìm bãi đỗ theo vị trí",
+      "Đặt chỗ trước theo khung giờ",
+      "Quản lý trạng thái chỗ đỗ real-time",
+      "Theo dõi lịch sử và chi phí đỗ xe"
+    ],
+    year: "2025",
+    timeline: [
+      {
+        phase: "Giai đoạn Phân tích",
+        date: "03/2025",
+        tasks: [
+          "Xác định nghiệp vụ bãi đỗ xe",
+          "Thiết kế luồng đặt chỗ",
+          "Lập mô hình dữ liệu"
+        ]
+      },
+      {
+        phase: "Giai đoạn Xây dựng",
+        date: "04/2025 - 05/2025",
+        tasks: [
+          "Phát triển frontend bằng Next.js",
+          "Xây dựng backend bằng NestJS",
+          "Tích hợp PostgreSQL và API"
+        ]
+      },
+      {
+        phase: "Giai đoạn Hoàn thiện",
+        date: "06/2025",
+        tasks: [
+          "Tối ưu UX cho đặt chỗ nhanh",
+          "Kiểm thử tải và tối ưu truy vấn",
+          "Đóng gói bản demo"
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    icon: <FaCode className="text-2xl" />,
+    title: "VanXeQuan",
+    description: "Website quản lý và giới thiệu dịch vụ xe với giao diện hiện đại, tập trung vào tốc độ tải trang, trải nghiệm duyệt dịch vụ và luồng liên hệ thuận tiện.",
+    shortDescription: "Website dịch vụ xe với Next.js",
+    link: "https://vanxequan.vercel.app/",
+    github: "#",
+    images: [prd6, prd7, prd8],
+    color: "from-stone-700 to-stone-500",
+    techStack: [
+      { icon: <SiNextdotjs className="text-xl" />, name: "Next.js" },
+      { icon: <SiTailwindcss className="text-xl" />, name: "TailwindCSS" },
+      { icon: <FaServer className="text-xl" />, name: "API Integration" },
+      { icon: <FaGlobe className="text-xl" />, name: "SEO Optimization" }
+    ],
+    features: [
+      "Trang dịch vụ tối ưu trải nghiệm",
+      "Bộ lọc nội dung trực quan",
+      "Liên hệ nhanh qua form",
+      "Tối ưu SEO và tốc độ tải"
+    ],
+    year: "2025",
+    timeline: [
+      {
+        phase: "Giai đoạn Thiết kế",
+        date: "01/2025",
+        tasks: [
+          "Thiết kế thông tin và bố cục",
+          "Xây dựng UI kit tối giản",
+          "Định nghĩa hệ màu đơn sắc"
+        ]
+      },
+      {
+        phase: "Giai đoạn Phát triển",
+        date: "02/2025 - 03/2025",
+        tasks: [
+          "Xây dựng giao diện bằng Next.js",
+          "Tối ưu cấu trúc route",
+          "Tích hợp dữ liệu và biểu mẫu"
+        ]
+      },
+      {
+        phase: "Giai đoạn Nâng cấp",
+        date: "04/2025",
+        tasks: [
+          "Tối ưu Lighthouse",
+          "Kiểm thử responsive toàn bộ",
+          "Hoàn thiện tài liệu bàn giao"
+        ]
+      }
+    ]
   }
+];
+
+const orderedProducts = [
+  ...products.filter((product) => product.id === 1),
+  ...products.filter((product) => product.id === 2),
+  ...products.filter((product) => product.id === 3),
+  ...products.filter((product) => ![1, 2, 3].includes(product.id)),
 ];
 
 const ProductSection = () => {
@@ -301,12 +420,12 @@ const ProductSection = () => {
       animate={controls}
       exit="exit"
       variants={containerVariants}
-      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white dark:from-[#161b22] dark:to-[#0d1117] overflow-hidden"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#f5f5f3] dark:bg-[#111827] border-b border-stone-200 dark:border-stone-700 overflow-hidden"
     >
       {/* Decorative elements */}
       <div className="absolute inset-0 overflow-hidden opacity-10">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#2de2e6] rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20"></div>
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#00f5d4] rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20"></div>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-stone-400 rounded-full mix-blend-multiply filter blur-3xl opacity-25 dark:opacity-15"></div>
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-stone-500 rounded-full mix-blend-multiply filter blur-3xl opacity-25 dark:opacity-15"></div>
       </div>
 
       <div className="relative max-w-7xl mx-auto">
@@ -316,12 +435,12 @@ const ProductSection = () => {
           className="text-center mb-16 px-4"
         >
           <motion.h2 
-            className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] dark:from-[#00f5d4] dark:to-[#2de2e6] mb-4"
+            className="text-4xl md:text-5xl font-bold text-stone-900 mb-4"
           >
-            🚀 Sản phẩm & Dự án cá nhân
+            Sản phẩm & Dự án cá nhân
           </motion.h2>
           <motion.p 
-            className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
+            className="text-xl text-stone-600 max-w-2xl mx-auto"
           >
             Những dự án tôi đã xây dựng với đam mê và sự sáng tạo
           </motion.p>
@@ -329,12 +448,12 @@ const ProductSection = () => {
 
         {/* Products grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
-          {products.map((product) => (
+          {orderedProducts.map((product) => (
             <motion.div
               key={product.id}
               variants={cardHoverVariants}
               whileHover="hover"
-              className="relative bg-white dark:bg-[#0d1117] rounded-2xl shadow-lg overflow-hidden border border-gray-100 dark:border-gray-800 transition-all duration-300 group cursor-pointer"
+              className="relative bg-white rounded-2xl shadow-lg overflow-hidden border border-stone-200 transition-all duration-300 group cursor-pointer"
               onClick={() => openModal(product)}
             >
               {/* Image section */}
@@ -348,7 +467,7 @@ const ProductSection = () => {
               </div>
 
               {/* Icon badge */}
-              <div className="absolute top-36 left-6 p-3 rounded-xl bg-white dark:bg-[#0d1117] shadow-lg border border-gray-200 dark:border-gray-700">
+              <div className="absolute top-36 left-6 p-3 rounded-xl bg-white shadow-lg border border-stone-200">
                 <div className={`p-2 rounded-lg bg-gradient-to-r ${product.color} text-white`}>
                   {product.icon}
                 </div>
@@ -356,10 +475,10 @@ const ProductSection = () => {
 
               {/* Content */}
               <div className="p-6 pt-10">
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
+                <h3 className="text-xl font-bold text-stone-900 mb-2">
                   {product.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
+                <p className="text-stone-600 text-sm mb-4 line-clamp-2">
                   {product.shortDescription}
                 </p>
 
@@ -368,14 +487,14 @@ const ProductSection = () => {
                   {product.techStack.slice(0, 3).map((tech, index) => (
                     <span 
                       key={index}
-                      className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-gray-700 dark:text-gray-300 flex items-center"
+                      className="text-xs px-2 py-1 bg-stone-100 rounded-full text-stone-700 flex items-center"
                     >
                       {tech.icon}
                       <span className="ml-1">{tech.name}</span>
                     </span>
                   ))}
                   {product.techStack.length > 3 && (
-                    <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-gray-700 dark:text-gray-300">
+                    <span className="text-xs px-2 py-1 bg-stone-100 rounded-full text-stone-700">
                       +{product.techStack.length - 3}
                     </span>
                   )}
@@ -462,7 +581,7 @@ const ProductSection = () => {
                         href={selectedProduct.github} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-[#2de2e6] dark:hover:text-[#00f5d4] transition"
+                        className="flex items-center text-sm text-gray-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-200 transition"
                       >
                         <FaGithub className="mr-1" /> GitHub
                       </a>
@@ -470,7 +589,7 @@ const ProductSection = () => {
                         href={selectedProduct.link} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-[#2de2e6] dark:hover:text-[#00f5d4] transition"
+                        className="flex items-center text-sm text-gray-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-200 transition"
                       >
                         <FaExternalLinkAlt className="mr-1" /> Live Demo
                       </a>
@@ -505,7 +624,7 @@ const ProductSection = () => {
                     <ul className="space-y-2">
                       {selectedProduct.features.map((feature, index) => (
                         <li key={index} className="flex items-start p-2 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <span className="text-[#2de2e6] dark:text-[#00f5d4] mr-2">✓</span>
+                          <span className="text-stone-700 dark:text-stone-200 mr-2">✓</span>
                           <span className="text-gray-700 dark:text-gray-300">{feature}</span>
                         </li>
                       ))}
@@ -516,20 +635,20 @@ const ProductSection = () => {
                 {/* Timeline phát triển */}
                 <div className="mt-8">
                   <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center">
-                    <FaCalendarCheck className="mr-2 text-[#2de2e6] dark:text-[#00f5d4]" />
+                    <FaCalendarCheck className="mr-2 text-stone-700 dark:text-stone-200" />
                     Timeline Phát triển
                   </h3>
                   <div className="space-y-6">
                     {selectedProduct.timeline.map((phase, index) => (
-                      <div key={index} className="relative pl-6 pb-6 border-l-2 border-[#2de2e6] dark:border-[#00f5d4]">
-                        <div className="absolute w-4 h-4 rounded-full bg-[#2de2e6] dark:bg-[#00f5d4] -left-2 top-0"></div>
+                      <div key={index} className="relative pl-6 pb-6 border-l-2 border-stone-400 dark:border-stone-500">
+                        <div className="absolute w-4 h-4 rounded-full bg-stone-600 dark:bg-stone-300 -left-2 top-0"></div>
                         <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-sm">
                           <h4 className="font-bold text-gray-800 dark:text-white">{phase.phase}</h4>
-                          <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{phase.date}</p>
+                          <p className="text-sm text-gray-500 dark:text-stone-300 mb-2">{phase.date}</p>
                           <ul className="space-y-2 mt-2">
                             {phase.tasks.map((task, taskIndex) => (
                               <li key={taskIndex} className="flex items-start">
-                                <FaTasks className="text-xs mt-1 mr-2 text-gray-500 dark:text-gray-400" />
+                                <FaTasks className="text-xs mt-1 mr-2 text-gray-500 dark:text-stone-300" />
                                 <span className="text-gray-700 dark:text-gray-300 text-sm">{task}</span>
                               </li>
                             ))}
@@ -551,7 +670,7 @@ const ProductSection = () => {
             className="text-center mb-12 px-4"
           >
             <motion.h3 
-              className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#2de2e6] to-[#00f5d4] dark:from-[#00f5d4] dark:to-[#2de2e6] mb-2"
+              className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-stone-700 to-stone-500 dark:from-stone-200 dark:to-stone-400 mb-2"
             >
               Dòng thời gian dự án
             </motion.h3>
@@ -564,10 +683,10 @@ const ProductSection = () => {
 
           <div className="relative px-4">
             {/* Timeline line */}
-            <div className="absolute left-1/2 h-full w-1 bg-gradient-to-b from-[#2de2e6] to-[#00f5d4] transform -translate-x-1/2"></div>
+            <div className="absolute left-1/2 h-full w-1 bg-gradient-to-b from-stone-500 to-stone-300 dark:from-stone-300 dark:to-stone-500 transform -translate-x-1/2"></div>
 
             {/* Timeline items */}
-            {products.map((product, index) => (
+            {orderedProducts.map((product, index) => (
               <motion.div
                 key={`timeline-${index}`}
                 variants={itemVariants}
@@ -592,7 +711,7 @@ const ProductSection = () => {
                       <div>
                         <h4 className="text-lg font-bold text-gray-800 dark:text-white">{product.title}</h4>
                         <div className="flex items-center mt-1">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">{product.year}</span>
+                          <span className="text-sm text-gray-600 dark:text-stone-300">{product.year}</span>
                         </div>
                       </div>
                     </div>
@@ -602,7 +721,7 @@ const ProductSection = () => {
                         href={product.github} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-[#2de2e6] dark:text-[#00f5d4] hover:underline flex items-center"
+                        className="text-stone-700 dark:text-stone-200 hover:underline flex items-center"
                       >
                         <FaGithub className="mr-1" /> Code
                       </a>
@@ -610,7 +729,7 @@ const ProductSection = () => {
                         href={product.link} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-[#2de2e6] dark:text-[#00f5d4] hover:underline flex items-center"
+                        className="text-stone-700 dark:text-stone-200 hover:underline flex items-center"
                       >
                         <FaExternalLinkAlt className="mr-1" /> Demo
                       </a>

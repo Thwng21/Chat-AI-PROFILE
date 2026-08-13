@@ -330,7 +330,7 @@ const SoundSystem = ({ darkMode }) => {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setShowSettings(!showSettings)}
-            className="p-2 rounded-full bg-white/10 dark:bg-black/10 backdrop-blur-sm border border-white/20 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-white/20 dark:hover:bg-black/20 transition-all duration-300"
+            className="p-2 rounded-full bg-white/10 dark:bg-black/10 backdrop-blur-sm border border-white/20 dark:border-gray-700 text-gray-600 dark:text-stone-300 hover:bg-white/20 dark:hover:bg-black/20 transition-all duration-300"
             title="Cài đặt âm thanh"
           >
             <FaCog className="text-sm" />
@@ -418,7 +418,7 @@ const SoundSystem = ({ darkMode }) => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="fixed bottom-4 right-4 z-30 text-xs text-gray-500 dark:text-gray-400"
+          className="fixed bottom-4 right-4 z-30 text-xs text-gray-500 dark:text-stone-300"
         >
           🎵 {backgroundTracks[currentTrack].name} {isMuted ? '(Muted)' : ''}
         </motion.div>

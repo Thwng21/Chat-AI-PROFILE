@@ -10,7 +10,7 @@ import ProductSection from "../components/ProductSection";
 
 const Home = ({ darkMode, toggleTheme }) => {
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-[#0d1117] text-black dark:text-white transition-colors duration-300 font-sans overflow-x-hidden relative">
+    <div className="min-h-screen bg-[#f5f5f3] dark:bg-[#111827] text-[#111827] dark:text-[#f5f5f3] transition-colors duration-300 font-sans overflow-x-hidden relative">
       <Header darkMode={darkMode} toggleTheme={toggleTheme} />
       <div className="mt-24 relative z-10">
         <HeroSection />
@@ -21,9 +21,9 @@ const Home = ({ darkMode, toggleTheme }) => {
 
         <Link
           to="/chat"
-          className="fixed bottom-5 right-5 z-50 bg-[#2de2e6] hover:bg-[#00f5d4] p-4 rounded-full shadow-lg transition duration-300"
+          className="fixed bottom-5 right-5 z-50 bg-[#111827] hover:bg-[#1f2937] p-4 rounded-full shadow-lg shadow-slate-300 transition duration-300"
         >
-          <FaCommentDots className="text-black text-2xl" />
+          <FaCommentDots className="text-white text-2xl" />
         </Link>
       </div>
       <Footer />

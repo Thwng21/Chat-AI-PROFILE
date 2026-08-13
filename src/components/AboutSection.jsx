@@ -3,13 +3,16 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useInView } from "react-intersection-observer";
 import {
   FaGraduationCap, FaMapMarkerAlt, FaBirthdayCake,
-  FaReact, FaNodeJs, FaDatabase, FaFigma,
+  FaReact, FaNodeJs, FaDatabase, FaFigma, FaMobile,
   FaChevronLeft, FaChevronRight, FaExpand, FaTimes, FaPause, FaPlay
 } from "react-icons/fa";
 import {
   SiNextdotjs, SiTailwindcss, SiMongodb,
-  SiExpress, SiPostgresql, SiNestjs
+  SiExpress, SiPostgresql, SiNestjs,
+  SiPostman, SiThreedotjs, SiDotnet,
+  SiGit, SiGithub
 } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 import { RiUserSmileLine } from "react-icons/ri";
 
 // --- Import ảnh cho Gallery ---
@@ -32,59 +35,89 @@ const AUTOPLAY_MS = 4000;
 const techStacks = [
   {
     label: "Frontend",
-    color: "text-sky-500 dark:text-[#00f5d4]",
-    bg: "bg-sky-50 dark:bg-sky-900/20 border-sky-200 dark:border-sky-800/50",
+    color: "text-stone-600 dark:text-stone-300",
+    bg: "bg-stone-100 dark:bg-[#1f2937] border-stone-200 dark:border-stone-700",
     items: [
-      { icon: <FaReact className="text-sky-500" />, name: "React.js" },
-      { icon: <SiNextdotjs className="text-gray-700 dark:text-gray-200" />, name: "Next.js" },
-      { icon: <SiTailwindcss className="text-cyan-500" />, name: "Tailwind CSS" },
+      { icon: <FaReact className="text-[#61DAFB]" />, name: "React.js" },
+      { icon: <FaMobile className="text-[#61DAFB]" />, name: "React Native" },
+      { icon: <SiNextdotjs className="text-stone-800 dark:text-stone-100" />, name: "Next.js" },
+      { icon: <SiThreedotjs className="text-black dark:text-stone-100" />, name: "Three.js" },
+      { icon: <SiTailwindcss className="text-[#38BDF8]" />, name: "Tailwind CSS" },
     ],
   },
   {
     label: "Backend",
-    color: "text-emerald-500 dark:text-emerald-400",
-    bg: "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800/50",
+    color: "text-stone-600 dark:text-stone-300",
+    bg: "bg-stone-100 dark:bg-[#1f2937] border-stone-200 dark:border-stone-700",
     items: [
-      { icon: <FaNodeJs className="text-green-600" />, name: "Node.js" },
-      { icon: <SiExpress className="text-gray-700 dark:text-gray-200" />, name: "Express" },
-      { icon: <SiNestjs className="text-red-500" />, name: "NestJS" },
+      { icon: <FaNodeJs className="text-[#68A063]" />, name: "Node.js" },
+      { icon: <SiExpress className="text-stone-700 dark:text-stone-200" />, name: "Express" },
+      { icon: <SiNestjs className="text-[#E0234E]" />, name: "NestJS" },
+      { icon: <SiDotnet className="text-[#512BD4]" />, name: ".NET" },
     ],
   },
   {
     label: "Database",
-    color: "text-amber-500 dark:text-amber-400",
-    bg: "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800/50",
+    color: "text-stone-600 dark:text-stone-300",
+    bg: "bg-stone-100 dark:bg-[#1f2937] border-stone-200 dark:border-stone-700",
     items: [
-      { icon: <SiMongodb className="text-green-500" />, name: "MongoDB" },
-      { icon: <SiPostgresql className="text-blue-500" />, name: "PostgreSQL" },
-      { icon: <FaDatabase className="text-indigo-400" />, name: "Database Design" },
+      { icon: <SiMongodb className="text-[#47A248]" />, name: "MongoDB" },
+      { icon: <SiPostgresql className="text-[#336791]" />, name: "PostgreSQL" },
+      { icon: <FaDatabase className="text-stone-700 dark:text-stone-200" />, name: "Database Design" },
     ],
   },
   {
     label: "Design",
-    color: "text-purple-500 dark:text-purple-400",
-    bg: "bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800/50",
+    color: "text-stone-600 dark:text-stone-300",
+    bg: "bg-stone-100 dark:bg-[#1f2937] border-stone-200 dark:border-stone-700",
     items: [
-      { icon: <FaFigma className="text-pink-500" />, name: "Figma" },
-      { icon: <span className="text-xs font-bold text-purple-500">UX</span>, name: "UX Research" },
-      { icon: <span className="text-xs font-bold text-indigo-400">UI</span>, name: "UI Design" },
+      { icon: <FaFigma className="text-[#F24E1E]" />, name: "Figma" },
+      { icon: <span className="text-xs font-bold text-stone-700 dark:text-stone-200">UX</span>, name: "UX Research" },
+      { icon: <span className="text-xs font-bold text-stone-700 dark:text-stone-200">UI</span>, name: "UI Design" },
+    ],
+  },
+  {
+    label: "Tools",
+    color: "text-stone-600 dark:text-stone-300",
+    bg: "bg-stone-100 dark:bg-[#1f2937] border-stone-200 dark:border-stone-700",
+    items: [
+      { icon: <VscVscode className="text-[#007ACC]" />, name: "VS Code" },
+      { icon: <SiPostman className="text-[#FF6C37]" />, name: "Postman" },
+      { icon: <SiGit className="text-[#F05032]" />, name: "Git" },
+      { icon: <SiGithub className="text-stone-800 dark:text-stone-100" />, name: "GitHub" },
     ],
   },
 ];
 
 const infoItems = [
-  { label: "Họ và Tên", value: "Phạm Hữu Thân Thương", icon: <RiUserSmileLine className="text-sky-500 dark:text-[#00f5d4]" /> },
-  { label: "Sinh Nhật", value: "21 / 05 / 2004", icon: <FaBirthdayCake className="text-pink-400" /> },
-  { label: "Địa Chỉ", value: "Gò Nổi, Đà Nẵng", icon: <FaMapMarkerAlt className="text-red-400" /> },
+  { label: "Họ và Tên", value: "Phạm Hữu Thân Thương", icon: <RiUserSmileLine className="text-stone-700" /> },
+  { label: "Sinh Nhật", value: "21 / 05 / 2004", icon: <FaBirthdayCake className="text-stone-600" /> },
+  { label: "Địa Chỉ", value: "Gò Nổi, Đà Nẵng", icon: <FaMapMarkerAlt className="text-stone-600" /> },
 ];
 
 const AboutSection = () => {
   const controls = useAnimation();
   const [ref, inView] = useInView({ threshold: 0.05, triggerOnce: true });
+  const [activeTechByGroup, setActiveTechByGroup] = useState({});
 
   useEffect(() => {
     if (inView) controls.start("visible");
   }, [controls, inView]);
+
+  useEffect(() => {
+    const ticker = setInterval(() => {
+      setActiveTechByGroup((prev) => {
+        const next = {};
+        techStacks.forEach((group, gi) => {
+          const current = typeof prev[gi] === "number" ? prev[gi] : -1;
+          next[gi] = (current + 1) % group.items.length;
+        });
+        return next;
+      });
+    }, 1800);
+
+    return () => clearInterval(ticker);
+  }, []);
 
   // --- Gallery State ---
   const [index, setIndex] = useState(0);
@@ -152,11 +185,11 @@ const AboutSection = () => {
   return (
     <section
       ref={ref}
-      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white dark:from-[#161b22] dark:to-[#0d1117] overflow-hidden"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#f7f7f5] dark:bg-[#111827] border-y border-stone-200 dark:border-stone-700 overflow-hidden"
     >
       {/* Subtle background blobs */}
-      <div className="absolute top-0 left-1/4 w-72 h-72 bg-sky-200/30 dark:bg-sky-900/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-cyan-200/30 dark:bg-cyan-900/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-72 h-72 bg-stone-200/60 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-stone-200/70 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto">
 
@@ -165,17 +198,17 @@ const AboutSection = () => {
           initial="hidden" animate={controls} variants={fadeUp} custom={0}
           className="text-center mb-14"
         >
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-100 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-[#00f5d4] text-xs font-semibold uppercase tracking-wider font-mono mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-200 dark:bg-stone-700 border border-stone-300 dark:border-stone-600 text-stone-700 dark:text-stone-100 text-xs font-semibold uppercase tracking-wider font-mono mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-stone-700 dark:bg-stone-200 animate-pulse" />
             Giới Thiệu
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
+          <h2 className="text-4xl md:text-5xl font-bold text-stone-900 dark:text-stone-100">
             Về{" "}
-            <span className="bg-gradient-to-r from-sky-500 to-cyan-400 dark:from-[#00f5d4] dark:to-[#2de2e6] bg-clip-text text-transparent">
+            <span className="text-stone-600 dark:text-stone-300">
               Tôi và Công Nghệ 
             </span>
           </h2>
-          <p className="mt-3 text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+          <p className="mt-3 text-lg text-stone-600 dark:text-stone-300 max-w-xl mx-auto">
             Lập trình viên Full-stack đam mê xây dựng sản phẩm đẹp và hiệu quả
           </p>
         </motion.div>
@@ -191,7 +224,7 @@ const AboutSection = () => {
               initial="hidden" animate={controls} variants={fadeUp} custom={1}
               className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#161b22] p-6 shadow-sm"
             >
-              <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-5">
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-stone-300 mb-5">
                 Thông Tin Cá Nhân
               </h3>
               <div className="space-y-4">
@@ -199,8 +232,8 @@ const AboutSection = () => {
                   <div key={item.label} className="flex items-start gap-3">
                     <div className="mt-0.5 text-lg flex-shrink-0">{item.icon}</div>
                     <div>
-                      <p className="text-xs text-gray-400 dark:text-gray-500">{item.label}</p>
-                      <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{item.value}</p>
+                      <p className="text-xs text-gray-500 dark:text-stone-300">{item.label}</p>
+                      <p className="text-sm font-medium text-gray-800 dark:text-stone-100">{item.value}</p>
                     </div>
                   </div>
                 ))}
@@ -212,35 +245,35 @@ const AboutSection = () => {
               initial="hidden" animate={controls} variants={fadeUp} custom={2}
               className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#161b22] p-6 shadow-sm"
             >
-              <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-5">
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-stone-300 mb-5">
                 Học Vấn
               </h3>
               <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 p-2.5 rounded-xl bg-sky-100 dark:bg-sky-900/30 text-sky-500 dark:text-[#00f5d4]">
+                <div className="flex-shrink-0 p-2.5 rounded-xl bg-stone-100 text-stone-700">
                   <FaGraduationCap className="text-xl" />
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-gray-800 dark:text-white">Đại học Duy Tân (DTU)</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Công Nghệ Phần Mềm · 2021 – 6/2026</p>
+                  <p className="text-xs text-gray-500 dark:text-stone-300 mt-0.5">Công Nghệ Phần Mềm · 2021 – 6/2026</p>
                   <div className="mt-3">
-                    <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-1.5">
+                    <div className="flex justify-between text-xs text-stone-500 mb-1.5">
                       <span>GPA</span>
-                      <span className="font-semibold text-sky-500 dark:text-[#00f5d4]">3.41 / 4.0</span>
+                      <span className="font-semibold text-stone-800">3.41 / 4.0</span>
                     </div>
-                    <div className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={inView ? { width: "85.25%" } : { width: 0 }}
                         transition={{ delay: 0.4, duration: 1.2, ease: "easeOut" }}
-                        className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400"
+                        className="h-full rounded-full bg-stone-700"
                       />
                     </div>
                   </div>
                   <div className="mt-3 flex items-center gap-1.5">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-700 border border-stone-200">
                       Năm 4
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-700 border border-stone-200">
                       Tốt nghiệp
                     </span>
                   </div>
@@ -252,9 +285,9 @@ const AboutSection = () => {
           {/* ── RIGHT COLUMN (3/5) — Tech Stack ── */}
           <motion.div
             initial="hidden" animate={controls} variants={fadeUp} custom={3}
-            className="lg:col-span-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#161b22] p-6 shadow-sm"
+            className="lg:col-span-3 rounded-2xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1f2937] p-6 shadow-sm"
           >
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-6">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-stone-300 mb-6">
               Công Nghệ & Kỹ Năng
             </h3>
 
@@ -263,21 +296,33 @@ const AboutSection = () => {
                 <motion.div
                   key={group.label}
                   initial="hidden" animate={controls} variants={fadeUp} custom={4 + gi}
-                  className={`rounded-xl border p-4 ${group.bg}`}
+                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                  className={`rounded-xl border p-4 relative overflow-hidden ${group.bg}`}
                 >
+                  <motion.div
+                    aria-hidden="true"
+                    className="absolute left-0 top-0 h-full w-[2px] bg-stone-500/60 dark:bg-stone-300/60"
+                    animate={{ y: ["-100%", "100%"] }}
+                    transition={{ duration: 2.8, ease: "linear", repeat: Infinity, delay: gi * 0.25 }}
+                  />
                   <p className={`text-xs font-bold uppercase tracking-wider mb-3 ${group.color}`}>
                     {group.label}
                   </p>
                   <div className="space-y-2">
-                    {group.items.map((tech) => (
-                      <div key={tech.name} className="flex items-center gap-2.5">
+                    {group.items.map((tech, ti) => (
+                      <motion.div
+                        key={tech.name}
+                        whileHover={{ x: 5, scale: 1.01 }}
+                        transition={{ duration: 0.18 }}
+                        className={`flex items-center gap-2.5 rounded-md px-2 py-1 transition-colors ${activeTechByGroup[gi] === ti ? "bg-stone-200/70 dark:bg-stone-700/70" : ""}`}
+                      >
                         <span className="text-base w-5 flex-shrink-0 flex items-center justify-center">
                           {tech.icon}
                         </span>
-                        <span className="text-sm text-gray-700 dark:text-gray-200 font-medium">
+                        <span className="text-sm text-gray-700 dark:text-stone-100 font-medium">
                           {tech.name}
                         </span>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </motion.div>
@@ -285,7 +330,7 @@ const AboutSection = () => {
             </div>
 
             {/* Tagline */}
-            <p className="mt-6 text-sm text-gray-400 dark:text-gray-500 italic border-t border-gray-100 dark:border-gray-800 pt-4">
+            <p className="mt-6 text-sm text-gray-500 dark:text-stone-300 italic border-t border-gray-200 dark:border-stone-700 pt-4">
               "Tôi tin rằng code tốt không chỉ chạy đúng mà còn phải đẹp và dễ đọc."
             </p>
           </motion.div>
@@ -302,124 +347,135 @@ const AboutSection = () => {
             className="mt-16"
           >
             <div className="text-center mb-8">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-100 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-[#00f5d4] text-xs font-semibold uppercase tracking-wider font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-200 dark:bg-stone-700 border border-stone-300 dark:border-stone-600 text-stone-700 dark:text-stone-100 text-xs font-semibold uppercase tracking-wider font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-stone-700 dark:bg-stone-200 animate-pulse" />
                 Khoảnh Khắc
               </span>
             </div>
 
-            {/* Slider */}
-            <div className="relative w-full rounded-2xl overflow-hidden bg-gray-100 dark:bg-[#161b22] shadow-lg">
-              <div className="relative w-full pt-[70%]">
-                <AnimatePresence initial={false} mode="wait">
-                  <motion.img
-                    key={current.src}
-                    src={current.src}
-                    alt={current.alt}
-                    custom={1}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="absolute inset-0 w-full h-full object-cover bg-gray-50 dark:bg-[#0d1117] cursor-pointer"
-                    onClick={() => setLightboxOpen(true)}
-                    onError={(e) => {
-                      console.error("Lỗi load ảnh:", current.src);
-                      e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='%23999' text-anchor='middle'%3EKhông tìm thấy ảnh%3C/text%3E%3C/svg%3E";
-                    }}
-                  />
-                </AnimatePresence>
-              </div>
-
-              {/* Controls */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={goPrev}
-                      aria-label="Previous"
-                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
-                    >
-                      <FaChevronLeft size={16} />
-                    </button>
-                    
-                    <div className="flex items-center gap-1.5">
-                      {activityImages.map((_, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          onClick={() => goTo(i)}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${
-                            i === index
-                              ? "w-7 bg-white"
-                              : "w-1.5 bg-white/40 hover:bg-white/60"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={goNext}
-                      aria-label="Next"
-                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
-                    >
-                      <FaChevronRight size={16} />
-                    </button>
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+              <div className="xl:col-span-8">
+                <div className="relative w-full rounded-2xl overflow-hidden bg-gray-100 dark:bg-[#161b22] shadow-lg border border-stone-200 dark:border-stone-700">
+                  <div className="relative w-full pt-[66%]">
+                    <AnimatePresence initial={false} mode="wait">
+                      <motion.img
+                        key={current.src}
+                        src={current.src}
+                        alt={current.alt}
+                        custom={1}
+                        variants={slideVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="absolute inset-0 w-full h-full object-cover bg-gray-50 dark:bg-[#0d1117] cursor-pointer"
+                        onClick={() => setLightboxOpen(true)}
+                        onError={(e) => {
+                          console.error("Lỗi load ảnh:", current.src);
+                          e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='%23999' text-anchor='middle'%3EKhông tìm thấy ảnh%3C/text%3E%3C/svg%3E";
+                        }}
+                      />
+                    </AnimatePresence>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/55 backdrop-blur-sm text-white text-xs font-mono">
+                    {String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+                  </div>
+
+                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/30 to-transparent">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-white text-sm font-medium truncate pr-2">{current.alt}</p>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={goPrev}
+                          aria-label="Previous"
+                          className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                        >
+                          <FaChevronLeft size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={goNext}
+                          aria-label="Next"
+                          className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                        >
+                          <FaChevronRight size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="xl:col-span-4">
+                <div className="h-full rounded-2xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#161b22] p-4 shadow-sm flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-sm font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">Bộ Sưu Tập</h4>
+                    <span className="text-xs font-mono text-stone-500 dark:text-stone-300">{total} ảnh</span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setPlaying(!playing)}
                       aria-label={playing ? "Pause" : "Play"}
-                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                      className="h-10 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-[#0d1117] text-stone-700 dark:text-stone-100 flex items-center justify-center gap-2 hover:bg-stone-200 dark:hover:bg-[#111827] transition-colors"
                     >
-                      {playing ? <FaPause size={14} /> : <FaPlay size={14} />}
+                      {playing ? <FaPause size={12} /> : <FaPlay size={12} />}
+                      <span className="text-xs font-medium">{playing ? "Tạm dừng" : "Tự chạy"}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setLightboxOpen(true)}
                       aria-label="Expand"
-                      className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white flex items-center justify-center transition-all hover:scale-110"
+                      className="h-10 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-[#0d1117] text-stone-700 dark:text-stone-100 flex items-center justify-center gap-2 hover:bg-stone-200 dark:hover:bg-[#111827] transition-colors"
                     >
-                      <FaExpand size={16} />
+                      <FaExpand size={12} />
+                      <span className="text-xs font-medium">Phóng to</span>
                     </button>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    {activityImages.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => goTo(i)}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          i === index
+                            ? "w-7 bg-stone-600 dark:bg-stone-300"
+                            : "w-1.5 bg-stone-300 dark:bg-stone-600 hover:bg-stone-500 dark:hover:bg-stone-400"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-4 sm:grid-cols-6 xl:grid-cols-3 gap-2 max-h-[260px] overflow-y-auto pr-1">
+                    {activityImages.map((img, i) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        onClick={() => goTo(i)}
+                        className={`relative w-full aspect-[4/3] rounded-lg overflow-hidden transition-all duration-200 ${
+                          i === index
+                            ? "ring-2 ring-stone-500 dark:ring-stone-300 ring-offset-2 ring-offset-white dark:ring-offset-[#161b22]"
+                            : "opacity-70 hover:opacity-100"
+                        }`}
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23f0f0f0'/%3E%3Ctext x='50' y='55' font-family='Arial' font-size='12' fill='%23999' text-anchor='middle'%3E?%3C/text%3E%3C/svg%3E";
+                          }}
+                        />
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
-
-              {/* Counter */}
-              <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-xs font-mono">
-                {String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
-              </div>
-            </div>
-
-            {/* Thumbnails */}
-            <div className="mt-4 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-              {activityImages.map((img, i) => (
-                <button
-                  key={img.src}
-                  type="button"
-                  onClick={() => goTo(i)}
-                  className={`relative flex-shrink-0 w-16 h-12 rounded-lg overflow-hidden transition-all duration-200 ${
-                    i === index
-                      ? "ring-2 ring-blue-500 dark:ring-[#00f5d4] ring-offset-2 ring-offset-white dark:ring-offset-[#0d1117]"
-                      : "opacity-60 hover:opacity-100"
-                  }`}
-                >
-                  <img 
-                    src={img.src} 
-                    alt={img.alt} 
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23f0f0f0'/%3E%3Ctext x='50' y='55' font-family='Arial' font-size='12' fill='%23999' text-anchor='middle'%3E?%3C/text%3E%3C/svg%3E";
-                    }}
-                  />
-                </button>
-              ))}
             </div>
           </motion.div>
         )}
