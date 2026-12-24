@@ -7,10 +7,12 @@ export const profile = {
   emails: ["thuong215204@gmail.com", "thuong.itwork@gmail.com"],
   cv: "/myCV.pdf",
   cvFileName: "PhamHuuThanThuong_CV.pdf",
+  // qr: true thì hiện thêm mã QR ở cuối trang
   socials: [
     { name: "GitHub", href: "https://github.com/Thwng21" },
-    { name: "Facebook", href: "https://www.facebook.com/gwouth" },
-    { name: "Instagram", href: "https://instagram.com/thuong215204" },
+    { name: "Facebook", href: "https://www.facebook.com/gwouth", qr: true },
+    { name: "Zalo", href: "https://zalo.me/0903129370", qr: true },
+    { name: "Instagram", href: "https://instagram.com/thuong215204", qr: true },
     { name: "Padlet", href: "https://padlet.com/thuong215204/gwouth-th2a6e5dduz0q43t" },
   ],
   intro: {

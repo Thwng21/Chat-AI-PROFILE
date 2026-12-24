@@ -7,6 +7,7 @@ import { ui } from "../i18n/ui";
 // Đổi bài: thay mã nằm sau "watch?v=" trên đường dẫn YouTube
 const VIDEO_ID = "6rVMXI8av5k";
 const VOLUME = 50;
+const BLOCKED_AFTER = 5000;
 
 let apiPromise;
 const loadYouTube = () => {
@@ -27,13 +28,19 @@ const loadYouTube = () => {
 const MusicButton = () => {
   const t = useText(ui.music);
   const [status, setStatus] = useState("idle"); // idle | loading | playing | paused | error
+  const [blocked, setBlocked] = useState(false);
   const hostRef = useRef(null);
   const playerRef = useRef(null);
+  const timerRef = useRef(0);
   const playing = status === "playing";
   const visible = status !== "idle" && status !== "paused";
+  // Điện thoại chỉ phát nhạc, không hiện khung video. Khung chỉ hiện khi có lỗi,
+  // hoặc khi trình duyệt chặn tự phát và khách phải tự chạm vào video.
+  const visibleOnPhone = status === "error" || (blocked && status === "loading");
 
   useEffect(
     () => () => {
+      clearTimeout(timerRef.current);
       playerRef.current?.destroy?.();
       playerRef.current = null;
     },
@@ -58,12 +65,18 @@ const MusicButton = () => {
           onReady: ({ target: player }) => {
             player.setVolume(VOLUME);
             player.playVideo();
+            timerRef.current = setTimeout(() => setBlocked(true), BLOCKED_AFTER);
           },
           onStateChange: ({ data }) => {
-            if (data === YT.PlayerState.PLAYING) setStatus("playing");
+            if (data === YT.PlayerState.PLAYING) {
+              clearTimeout(timerRef.current);
+              setBlocked(false);
+              setStatus("playing");
+            }
             if (data === YT.PlayerState.PAUSED) setStatus("paused");
           },
           onError: () => {
+            clearTimeout(timerRef.current);
             playerRef.current?.destroy();
             playerRef.current = null;
             setStatus("error");
@@ -101,7 +114,7 @@ const MusicButton = () => {
           aria-label={t.player}
           className={`fixed bottom-28 right-4 z-30 h-[12.5rem] w-64 overflow-hidden rounded-[1.75rem] border-4 border-accent bg-black text-white shadow-2xl transition-[opacity,transform,visibility] duration-500 ease-out ${
             visible ? "" : "invisible translate-y-8 opacity-0"
-          }`}
+          } ${visibleOnPhone ? "" : "phone:invisible phone:opacity-0"}`}
         >
           <div ref={hostRef} className="h-full w-full" hidden={status === "error"} />
           {status === "error" && (

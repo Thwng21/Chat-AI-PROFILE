@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { QRCodeSVG } from "qrcode.react";
 import { LuArrowUp, LuArrowUpRight } from "react-icons/lu";
 import { profile } from "../data/profile";
 import { useText } from "../i18n/language";
 import { ui } from "../i18n/ui";
+import ViewCount from "./ViewCount";
 
 const linkClass = "inline-block py-1.5 underline-offset-4 hover:underline";
 const explore = [
@@ -95,8 +97,27 @@ const Footer = () => {
           </div>
         </div>
 
+        <div className="mt-14">
+          <h2 className="text-lg">{t.scan}</h2>
+          <ul className="mt-4 flex flex-wrap gap-4 sm:gap-6">
+            {profile.socials.filter(({ qr }) => qr).map(({ name, href }) => (
+              <li key={name}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="group block text-center text-sm font-medium">
+                  <span className="block rounded-2xl bg-white p-2.5 transition-transform duration-300 group-hover:-translate-y-1">
+                    <QRCodeSVG value={href} size={76} fgColor="#15191f" aria-hidden="true" />
+                  </span>
+                  <span className="mt-2 block">{name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="mt-14 flex items-center justify-between gap-4 border-t border-on-accent/25 pt-6">
-          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+            <p>© {new Date().getFullYear()} {profile.name}</p>
+            <ViewCount />
+          </div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0 })}

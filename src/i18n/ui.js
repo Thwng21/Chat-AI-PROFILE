@@ -86,6 +86,8 @@ export const ui = {
     explore: { vi: "Khám phá", en: "Explore" },
     social: { vi: "Mạng xã hội", en: "Social" },
     time: { vi: "Giờ Đà Nẵng", en: "Da Nang time" },
+    scan: { vi: "Quét mã để kết nối", en: "Scan to connect" },
+    views: { vi: "lượt xem", en: "views" },
     top: { vi: "Lên đầu trang", en: "Back to top" },
   },
   contact: {

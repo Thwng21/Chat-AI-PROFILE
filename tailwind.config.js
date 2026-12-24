@@ -11,7 +11,7 @@ export default {
     },
     extend: {
       // Đủ rộng và đủ cao để ghim thẻ dự án xếp chồng khi cuộn
-      screens: { stack: { raw: "(min-width: 768px) and (min-height: 620px)" }, tall: { raw: "(min-width: 768px) and (min-height: 820px)" } },
+      screens: { stack: { raw: "(min-width: 768px) and (min-height: 620px)" }, tall: { raw: "(min-width: 768px) and (min-height: 820px)" }, phone: { raw: "(max-width: 767px), (max-height: 500px) and (pointer: coarse)" } },
       colors: {
         canvas: token("canvas"),
         surface: token("surface"),
