@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Bản gốc của public/myCV.pdf. Sửa ở đây, mở bằng Chrome rồi in ra PDF: khổ A4, không lề, bật "Đồ họa nền". -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pham Huu Than Thuong - CV</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/be-vietnam-pro/700.css">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 210mm; height: 297mm; font: 400 8.3pt/1.42 "Be Vietnam Pro", sans-serif; color: #2f3a4a; background: #fff; position: relative; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-underline-offset: 1.5pt; }
+  ul { list-style: none; }
+  header { position: absolute; inset: 0 0 auto; height: 41mm; background: #323b4c; color: #fff; padding: 11mm 0 0 77mm; }
+  h1 { font-size: 21pt; line-height: 1.15; font-weight: 700; letter-spacing: .4pt; }
+  header p { font-size: 11.5pt; margin-top: 1.5mm; letter-spacing: .6pt; }
+  .photo { position: absolute; z-index: 1; left: 10mm; top: 15mm; width: 47mm; height: 47mm; border-radius: 50%; border: 1.2mm solid #fff; }
+  aside { position: absolute; left: 0; top: 41mm; bottom: 0; width: 67mm; background: #e4e4e4; padding: 26mm 6mm 0 7mm; }
+  h2 { font-size: 11pt; font-weight: 700; letter-spacing: 1.2pt; border-bottom: 1.2pt solid #323b4c; padding-bottom: .8mm; margin-bottom: 2mm; }
+  aside section + section { margin-top: 5.5mm; }
+  aside h3 { font-size: 8.5pt; margin: 1.8mm 0 .5mm; }
+  aside li { padding-left: 4mm; position: relative; }
+  .dots li::before { content: ""; position: absolute; left: 1mm; top: 1.75mm; width: 1mm; height: 1mm; border-radius: 50%; background: #323b4c; }
+  .contact li { padding: 0; margin-bottom: 1mm; }
+  main { position: absolute; left: 75mm; right: 9mm; top: 46mm; }
+  main section + section { margin-top: 4.2mm; }
+  .row { display: flex; justify-content: space-between; gap: 4mm; font-weight: 700; }
+  .row h3 { font-size: 9.2pt; }
+  .row span { white-space: nowrap; font-size: 8pt; }
+  article + article { margin-top: 2.9mm; }
+  article p { margin-top: .4mm; }
+  b { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PHAM HUU THAN<br>THUONG</h1>
+  <p>SOFTWARE DEVELOPER</p>
+</header>
+<img class="photo" src="photo.jpg" alt="">
+
+<aside>
+  <section>
+    <h2>CONTACT</h2>
+    <ul class="contact">
+      <li>(+84) 903129370</li>
+      <li><a href="mailto:thuong215204@gmail.com">thuong215204@gmail.com</a></li>
+      <li>Da Nang, Viet Nam</li>
+      <li><b>GitHub:</b> <a href="https://github.com/Thwng21">github.com/Thwng21</a></li>
+      <li><b>Portfolio:</b> <a href="https://thuong.vercel.app">thuong.vercel.app</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>TECH SKILLS</h2>
+    <h3>Frontend</h3>
+    <ul class="dots">
+      <li>HTML5, CSS3, TypeScript</li>
+      <li>ReactJS, NextJS</li>
+      <li>React Native (Expo)</li>
+      <li>TailwindCSS, Bootstrap</li>
+      <li>ThreeJS</li>
+    </ul>
+    <h3>Backend</h3>
+    <ul class="dots">
+      <li>Node.js, ExpressJS, NestJS</li>
+      <li>RESTful API Design</li>
+      <li>.NET (Basic Application)</li>
+    </ul>
+    <h3>Database</h3>
+    <ul class="dots">
+      <li>MongoDB, PostgreSQL, MySQL</li>
+      <li>Prisma, Mongoose, Drizzle</li>
+      <li>Database Schema Design</li>
+      <li>Query Optimization</li>
+    </ul>
+    <h3>Tools</h3>
+    <ul class="dots">
+      <li>Git &amp; GitHub</li>
+      <li>Postman</li>
+      <li>Vercel, Railway, Render</li>
+    </ul>
+  </section>
+  <section>
+    <h2>SKILLS</h2>
+    <ul class="dots">
+      <li>Time Management</li>
+      <li>Communication Skills</li>
+      <li>English Technical Reading</li>
+      <li>Teamwork</li>
+      <li>Problem-Solving</li>
+      <li>Self-Learning Ability</li>
+    </ul>
+  </section>
+</aside>
+
+<main>
+  <section>
+    <h2>PROFILE</h2>
+    <p>Software Engineering graduate (June 2026). I have built web and mobile projects on my own and in a team of 4, using React, NextJS, Node.js, NestJS, PostgreSQL and MongoDB. My experience so far comes from university and personal projects. I am most interested in backend development.</p>
+  </section>
+
+  <section>
+    <h2>EDUCATION</h2>
+    <div class="row"><h3>Bachelor of Software Engineering</h3><span>2022 - 6/2026</span></div>
+    <p>School of Information Technology | Duy Tan University</p>
+    <p><b>GPA:</b> 3.41 / 4.0</p>
+  </section>
+
+  <section>
+    <h2>MY PROJECTS</h2>
+
+    <article>
+      <div class="row"><h3>TeacherOS (TTTeacher)</h3><span>12/2026 - PRESENT</span></div>
+      <p>Web app for teachers to manage schedules, lesson plans, classes, attendance, assignments and grades. Students have their own portal. Includes role-based access and unit tests for the API.</p>
+      <p><b>Personal project.</b> NextJS, NestJS, TypeScript, PostgreSQL, Prisma, TailwindCSS</p>
+      <p><a href="https://ttteacher.vercel.app">ttteacher.vercel.app</a> | <a href="https://github.com/Thwng21/TeacherSystem">github.com/Thwng21/TeacherSystem</a></p>
+    </article>
+
+    <article>
+      <div class="row"><h3>PicCap</h3><span>11/2026 - PRESENT</span></div>
+      <p>App for sharing photos, videos and voice notes with close friends, with chat, video calls and two-factor login. One Expo codebase for mobile and web, with a separate REST and WebSocket API.</p>
+      <p><b>Personal project.</b> React Native, Expo, NestJS, PostgreSQL, Drizzle, WebSocket, WebRTC</p>
+      <p><a href="https://piccap.vercel.app">piccap.vercel.app</a> | <a href="https://github.com/Thwng21/PicCap">github.com/Thwng21/PicCap</a></p>
+    </article>
+
+    <article>
+      <div class="row"><h3>Chinese Language Centre Website</h3><span>12/2026</span></div>
+      <p>Website in Vietnamese, English and Chinese with courses, class schedule, sign-up form and character writing practice. An admin page lets staff edit content and reply to messages.</p>
+      <p><b>Personal project.</b> NextJS, React, MongoDB</p>
+      <p><a href="https://github.com/Thwng21/chinacenter">github.com/Thwng21/chinacenter</a></p>
+    </article>
+
+    <article>
+      <div class="row"><h3>TTLive</h3><span>01/2026 - 02/2026</span></div>
+      <p>Web app that randomly matches two users for a video chat, with text messages, friends and a simple post feed.</p>
+      <p><b>Personal project.</b> NextJS, NestJS, MongoDB, Socket.IO, WebRTC</p>
+      <p><a href="https://ttlive-kappa.vercel.app/vi">ttlive-kappa.vercel.app</a> | <a href="https://github.com/Thwng21/TTlive_FE">github.com/Thwng21/TTlive_FE</a>, <a href="https://github.com/Thwng21/TTlive_BE">TTlive_BE</a></p>
+    </article>
+
+    <article>
+      <div class="row"><h3>MyStore (VanXe Quan)</h3><span>11/2025 - 12/2025</span></div>
+      <p>Restaurant website with a menu, table reservation, and admin pages for managing dishes and tables.</p>
+      <p><b>Personal project.</b> NextJS, ThreeJS, ExpressJS, MongoDB</p>
+      <p><a href="https://vanxequan.vercel.app">vanxequan.vercel.app</a> | <a href="https://github.com/Thwng21/MyStore">github.com/Thwng21/MyStore</a></p>
+    </article>
+
+    <article>
+      <div class="row"><h3>GoPark</h3><span>7/2025 - 12/2025</span></div>
+      <p>Parking reservation web app with parking search on a map, booking, payment and an AI chat assistant. I worked mainly on the frontend: parking search, booking and vehicle pages, login, and the owner and admin pages.</p>
+      <p><b>Team of 4.</b> NextJS, ThreeJS, TailwindCSS, ExpressJS, MongoDB</p>
+      <p><a href="https://gopark.id.vn">gopark.id.vn</a> | <a href="https://github.com/boonboww/GoPark-FE">github.com/boonboww/GoPark-FE</a>, <a href="https://github.com/CriskunVN/GoPark-BE">CriskunVN/GoPark-BE</a></p>
+    </article>
+  </section>
+</main>
+</body>
+</html>
