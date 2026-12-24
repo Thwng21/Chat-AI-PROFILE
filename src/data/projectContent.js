@@ -135,10 +135,10 @@ export const projectContent = [
       vi: "Nền tảng đặt bãi đỗ xe thông minh, giúp người dùng tìm bãi trống theo khu vực, đặt chỗ nhanh và theo dõi trạng thái vào/ra theo thời gian thực. Dự án nhóm 4 thành viên.",
       en: "A smart parking platform that helps drivers find free spaces by area, book quickly and follow entry and exit status in real time. Built by a team of 4.",
     },
-    period: { vi: "7/2025 – hiện tại", en: "7/2025 – present" },
+    period: "7/2025 – 12/2025",
     link: "https://gopark.id.vn",
     github: "https://github.com/boonboww/GoPark-FE",
-    tech: ["Next.js", "NestJS", "PostgreSQL", "REST API"],
+    tech: ["Next.js", "Three.js", "Tailwind CSS", "Express", "MongoDB"],
     highlights: {
       vi: ["Tìm bãi đỗ theo vị trí", "Đặt chỗ theo khung giờ", "Theo dõi chỗ đỗ thời gian thực"],
       en: ["Find parking by location", "Book by time slot", "Live space tracking"],
@@ -163,8 +163,8 @@ export const projectContent = [
       {
         phase: { vi: "Xây dựng", en: "Build" },
         tasks: {
-          vi: ["Phát triển frontend bằng Next.js", "Xây dựng backend bằng NestJS", "Tích hợp PostgreSQL và API"],
-          en: ["Built the frontend with Next.js", "Built the backend with NestJS", "Integrated PostgreSQL and the API"],
+          vi: ["Phát triển frontend bằng Next.js", "Xây dựng backend bằng Express", "Tích hợp MongoDB và API"],
+          en: ["Built the frontend with Next.js", "Built the backend with Express", "Integrated MongoDB and the API"],
         },
       },
       {
@@ -181,24 +181,24 @@ export const projectContent = [
     title: "VanXe Quán",
     team: solo,
     summary: {
-      vi: "Website quán ăn full-stack: giới thiệu thực đơn, đặt bàn và quản lý món, nhân viên.",
-      en: "A full-stack restaurant website with a menu, table booking, and dish and staff management.",
+      vi: "Website quán ăn full-stack: giới thiệu thực đơn, đặt bàn và quản lý món, bàn ăn.",
+      en: "A full-stack restaurant website with a menu, table booking, and dish and table management.",
     },
     description: {
-      vi: "Ứng dụng web full-stack cho quán ăn, gồm trang giới thiệu thực đơn, chức năng đặt bàn và khu vực quản lý món ăn, đồ uống, nhân viên. Dự án cá nhân.",
-      en: "A full-stack web app for a restaurant: a public menu, table booking, and an admin area for food, drinks and staff. A solo project.",
+      vi: "Ứng dụng web full-stack cho quán ăn, gồm trang giới thiệu thực đơn, chức năng đặt bàn và khu vực quản lý món ăn, đồ uống, bàn ăn. Dự án cá nhân.",
+      en: "A full-stack web app for a restaurant: a public menu, table booking, and an admin area for food, drinks and tables. A solo project.",
     },
-    period: "12/2025",
+    period: "11/2025 – 12/2025",
     link: "https://vanxequan.vercel.app/",
     github: "https://github.com/Thwng21/MyStore",
     tech: ["Next.js", "Three.js", "Express", "MongoDB"],
     highlights: {
-      vi: ["Thực đơn và ưu đãi", "Đặt bàn trực tuyến", "Quản lý món và nhân viên"],
-      en: ["Menu and offers", "Online table booking", "Dish and staff management"],
+      vi: ["Thực đơn và ưu đãi", "Đặt bàn trực tuyến", "Quản lý món và bàn ăn"],
+      en: ["Menu and offers", "Online table booking", "Dish and table management"],
     },
     features: {
-      vi: ["Giới thiệu thực đơn và ưu đãi", "Đặt bàn trực tuyến", "Quản lý món ăn và đồ uống", "Quản lý nhân viên"],
-      en: ["Menu and special offers", "Online table booking", "Food and drink management", "Staff management"],
+      vi: ["Giới thiệu thực đơn và ưu đãi", "Đặt bàn trực tuyến", "Quản lý món ăn và đồ uống", "Quản lý bàn ăn"],
+      en: ["Menu and special offers", "Online table booking", "Food and drink management", "Table management"],
     },
   },
   {
