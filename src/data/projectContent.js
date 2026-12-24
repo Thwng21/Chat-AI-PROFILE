@@ -87,15 +87,15 @@ export const projectContent = [
   },
   {
     id: "xuanno",
-    title: "Tiếng Trung Xuân Nở",
+    title: { vi: "Website trung tâm tiếng Trung", en: "Chinese Language Centre Website" },
     team: solo,
     summary: {
-      vi: "Website trung tâm tiếng Trung với ba ngôn ngữ, góc tự học và trang quản trị nội dung riêng.",
-      en: "A Chinese language centre website in three languages, with a self-study corner and its own content admin.",
+      vi: "Giới thiệu khóa học bằng ba ngôn ngữ, có góc tự học và trang quản trị nội dung riêng.",
+      en: "Courses presented in three languages, with a self-study corner and its own content admin.",
     },
     description: {
-      vi: "Tiếng Trung Xuân Nở (ChineseCenter) giới thiệu khóa học, lịch lớp và lộ trình HSK bằng tiếng Việt, tiếng Anh và tiếng Trung. Khách có thể luyện viết chữ Hán theo từng nét, nghe phát âm, đăng ký lớp và nhắn tin nhận tư vấn. Trung tâm tự sửa chữ, ảnh, khóa học, lịch lớp và trả lời khách trong trang quản trị.",
-      en: "Tiếng Trung Xuân Nở (ChineseCenter) presents courses, class schedules and the HSK path in Vietnamese, English and Chinese. Visitors can practise Chinese characters stroke by stroke, listen to pronunciation, sign up for a class and message the centre for advice. Staff edit text, images, courses and schedules and reply to visitors from the admin area.",
+      vi: "Website trung tâm tiếng Trung, giới thiệu khóa học, lịch lớp và lộ trình HSK bằng tiếng Việt, tiếng Anh và tiếng Trung. Khách có thể luyện viết chữ Hán theo từng nét, nghe phát âm, đăng ký lớp và nhắn tin nhận tư vấn. Trung tâm tự sửa chữ, ảnh, khóa học, lịch lớp và trả lời khách trong trang quản trị.",
+      en: "A website for a Chinese language centre that presents courses, class schedules and the HSK path in Vietnamese, English and Chinese. Visitors can practise Chinese characters stroke by stroke, listen to pronunciation, sign up for a class and message the centre for advice. Staff edit text, images, courses and schedules and reply to visitors from the admin area.",
     },
     period: "12/2026",
     github: "https://github.com/Thwng21/chinacenter",
