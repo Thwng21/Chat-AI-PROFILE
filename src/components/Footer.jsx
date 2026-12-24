@@ -1,79 +1,111 @@
-// src/components/Footer.jsx
-import { FaFacebookF, FaInstagram, FaGithub, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { LuArrowUp, LuArrowUpRight } from "react-icons/lu";
+import { profile } from "../data/profile";
+import { useText } from "../i18n/language";
+import { ui } from "../i18n/ui";
+
+const linkClass = "inline-block py-1.5 underline-offset-4 hover:underline";
+const explore = [
+  { to: "/#du-an", key: "projects" },
+  { to: "/#ky-nang", key: "skills" },
+  { to: "/#hanh-trinh", key: "journey" },
+  { to: "/chat", key: "chat" },
+];
+
+const daNangTime = () =>
+  new Date().toLocaleTimeString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit" });
+
+const Clock = () => {
+  const [time, setTime] = useState(daNangTime);
+  useEffect(() => {
+    const timer = setInterval(() => setTime(daNangTime()), 10000);
+    return () => clearInterval(timer);
+  }, []);
+  return <span className="tabular-nums">{time}</span>;
+};
 
 const Footer = () => {
+  const { footer: t, nav } = useText(ui);
+  const ref = useRef(null);
+  const still = useReducedMotion();
+  const { pathname } = useLocation();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-30%", "0%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
+
   return (
-    <footer className="bg-[#f3f3f1] dark:bg-[#111827] text-stone-700 dark:text-stone-200 border-t border-stone-200 dark:border-stone-700 px-6 py-10 mt-20">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-        <div>
-          <h3 className="text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3">
-            Liên hệ
-          </h3>
+    <footer ref={ref} className="sheet relative overflow-hidden bg-accent text-on-accent">
+      <Motion.div style={still ? undefined : { y }} className="px-5 pb-8 pt-20 sm:px-[4vw] md:pt-28">
+        {pathname !== "/about" && (
+          <Motion.div style={still ? undefined : { scale }} className="mb-20 origin-left md:mb-28">
+            <p className="display">{t.question}</p>
+            <Link
+              to="/about"
+              className="group mt-8 inline-flex items-center gap-4 rounded-full bg-on-accent py-3 pl-8 pr-3 text-lg font-semibold text-white md:text-2xl"
+            >
+              {t.write}
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-300 group-hover:rotate-45 md:h-16 md:w-16">
+                <LuArrowUpRight aria-hidden="true" />
+              </span>
+            </Link>
+          </Motion.div>
+        )}
 
-          <div className="space-y-2">
-            <div className="flex items-center gap-3">
-              <FaPhoneAlt className="text-stone-600 dark:text-stone-300" />
-              <p className="text-sm text-stone-700 dark:text-stone-300">
-                0903129370
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <FaEnvelope className="text-stone-600 dark:text-stone-300" />
-              <a
-                href="mailto:thuong215204@gmail.com"
-                className="text-sm text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
-              >
-                thuong215204@gmail.com
-              </a>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <FaEnvelope className="text-stone-600 dark:text-stone-300" />
-              <a
-                href="mailto:thuong.itwork@gmail.com"
-                className="text-sm text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
-              >
-                thuong.itwork@gmail.com
-              </a>
-            </div>
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
+            <h2 className="text-lg">{t.contact}</h2>
+            <ul className="mt-3 font-medium">
+              {profile.emails.map((email) => (
+                <li key={email}>
+                  <a href={`mailto:${email}`} className={linkClass}>{email}</a>
+                </li>
+              ))}
+              <li>
+                <a href={`tel:${profile.phone}`} className={linkClass}>{profile.phone}</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg">{t.explore}</h2>
+            <ul className="mt-3 font-medium">
+              {explore.map(({ to, key }) => (
+                <li key={to}>
+                  <Link to={to} className={linkClass}>{nav[key]}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg">{t.social}</h2>
+            <ul className="mt-3 font-medium">
+              {profile.socials.map(({ name, href }) => (
+                <li key={name}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg">{t.time}</h2>
+            <p className="mt-3 text-5xl font-extrabold tracking-tight">
+              <Clock />
+            </p>
           </div>
         </div>
 
-        <div>
-          <h3 className="text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3">Người phát triển</h3>
-          <p className="text-sm">Phạm Hữu Thân Thương</p>
-          <p className="text-sm mt-1">Front-End Developer</p>
+        <div className="mt-14 flex items-center justify-between gap-4 border-t border-on-accent/25 pt-6">
+          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0 })}
+            className="btn shrink-0 border border-on-accent/40 hover:bg-on-accent hover:text-white"
+          >
+            {t.top} <LuArrowUp aria-hidden="true" />
+          </button>
         </div>
-
-        <div>
-          <h3 className="text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3">Liên kết</h3>
-          <ul className="text-sm space-y-2">
-            <li>
-              <a href="https://github.com/Thwng21" target="_blank" rel="noreferrer" className="hover:text-stone-900 dark:hover:text-white">GitHub</a>
-            </li>
-            <li>
-              <a href="https://www.facebook.com/pham.huu.than.thuong" target="_blank" rel="noreferrer" className="hover:text-stone-900 dark:hover:text-white">Facebook</a>
-            </li>
-            <li>
-              <a href="https://instagram.com/thuong215204" target="_blank" rel="noreferrer" className="hover:text-stone-900 dark:hover:text-white">Instagram</a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3">Kết nối mạng xã hội</h3>
-          <div className="flex gap-4 text-xl">
-            <a href="https://www.facebook.com/pham.huu.than.thuong" target="_blank" rel="noreferrer" className="hover:text-stone-900 dark:hover:text-white"><FaFacebookF /></a>
-            <a href="https://instagram.com/thuong215204" target="_blank" rel="noreferrer" className="hover:text-stone-900 dark:hover:text-white"><FaInstagram /></a>
-            <a href="https://github.com/Thwng21" target="_blank" rel="noreferrer" className="hover:text-stone-900 dark:hover:text-white"><FaGithub /></a>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-10 text-center text-sm text-stone-500">
-        © {new Date().getFullYear()} Phạm Hữu Thân Thương. All rights reserved.
-      </div>
+      </Motion.div>
     </footer>
   );
 };
