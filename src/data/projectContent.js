@@ -1,7 +1,7 @@
 // Nội dung chữ, dùng chung cho giao diện và trợ lý AI (api/chat.js). Ảnh nằm ở projects.js.
 const solo = { vi: "Dự án cá nhân", en: "Solo project" };
 
-// Bốn dự án đầu hiển thị dạng thẻ lớn, các dự án còn lại nằm trong danh sách bên dưới.
+// Năm dự án đầu hiển thị dạng thẻ lớn, các dự án còn lại nằm trong danh sách bên dưới.
 // highlights: ba ý ngắn hiện ngay trên thẻ. phones: ảnh chụp dọc từ điện thoại.
 export const projectContent = [
   {
@@ -82,6 +82,44 @@ export const projectContent = [
         "Memory timeline by day and month",
         "Add friends by invite link or QR code",
         "Two-factor authentication, Google and Facebook sign-in",
+      ],
+    },
+  },
+  {
+    id: "xuanno",
+    title: "Tiếng Trung Xuân Nở",
+    team: solo,
+    summary: {
+      vi: "Website trung tâm tiếng Trung với ba ngôn ngữ, góc tự học và trang quản trị nội dung riêng.",
+      en: "A Chinese language centre website in three languages, with a self-study corner and its own content admin.",
+    },
+    description: {
+      vi: "Tiếng Trung Xuân Nở (ChineseCenter) giới thiệu khóa học, lịch lớp và lộ trình HSK bằng tiếng Việt, tiếng Anh và tiếng Trung. Khách có thể luyện viết chữ Hán theo từng nét, nghe phát âm, đăng ký lớp và nhắn tin nhận tư vấn. Trung tâm tự sửa chữ, ảnh, khóa học, lịch lớp và trả lời khách trong trang quản trị.",
+      en: "Tiếng Trung Xuân Nở (ChineseCenter) presents courses, class schedules and the HSK path in Vietnamese, English and Chinese. Visitors can practise Chinese characters stroke by stroke, listen to pronunciation, sign up for a class and message the centre for advice. Staff edit text, images, courses and schedules and reply to visitors from the admin area.",
+    },
+    period: "12/2026",
+    github: "https://github.com/Thwng21/chinacenter",
+    tech: ["Next.js 16", "React 19", "MongoDB", "Redis", "CSS"],
+    highlights: {
+      vi: ["Tiếng Việt, Anh và Trung", "Luyện viết chữ Hán từng nét", "Lịch lớp và đăng ký trực tuyến"],
+      en: ["Vietnamese, English and Chinese", "Stroke-by-stroke character practice", "Class schedule and online sign-up"],
+    },
+    features: {
+      vi: [
+        "Nội dung ba ngôn ngữ, chưa dịch thì hiện tiếng Việt",
+        "Luyện viết chữ Hán theo thứ tự nét và nghe phát âm",
+        "Lịch các lớp đang mở, đăng ký ngay trên trang",
+        "Nhắn tin tư vấn hai chiều giữa khách và trung tâm",
+        "Quản trị nội dung, hình ảnh, khóa học, cảm nhận và kết quả học viên",
+        "Hoạt cảnh theo cuộn, đèn lồng đổi chế độ sáng và tối",
+      ],
+      en: [
+        "Content in three languages, falling back to Vietnamese",
+        "Character writing practice in stroke order, with audio",
+        "Open class schedule with sign-up on the page",
+        "Two-way messaging between visitors and the centre",
+        "Admin area for content, images, courses, reviews and student results",
+        "Scroll-driven scenes and a lantern that switches light and dark modes",
       ],
     },
   },

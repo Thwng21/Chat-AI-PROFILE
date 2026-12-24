@@ -12,11 +12,16 @@ import gopark4 from "../assets/web/pra9.webp";
 import vanxe1 from "../assets/web/vanxequan-1.webp";
 import vanxe2 from "../assets/web/vanxequan-2.webp";
 import vanxe3 from "../assets/web/vanxequan-3.webp";
+import xuanno1 from "../assets/web/xuanno-1.webp";
+import xuanno2 from "../assets/web/xuanno-2.webp";
+import xuanno3 from "../assets/web/xuanno-3.webp";
+import xuanno4 from "../assets/web/xuanno-4.webp";
 import { projectContent } from "./projectContent";
 
 const images = {
   teacheros: [teacher1, teacher2, teacher3],
   piccap: [piccap1, piccap2, piccap3, piccap4],
+  xuanno: [xuanno1, xuanno2, xuanno3, xuanno4],
   gopark: [gopark1, gopark2, gopark3, gopark4],
   vanxequan: [vanxe1, vanxe2, vanxe3],
 };

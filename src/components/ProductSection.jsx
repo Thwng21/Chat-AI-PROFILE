@@ -7,12 +7,13 @@ import { projects as source } from "../data/projects";
 import { useText } from "../i18n/language";
 import { ui } from "../i18n/ui";
 
-const SHOWCASE = 4;
+const SHOWCASE = 5;
 
 // Màu lấy từ chính thương hiệu của từng dự án
 const cardColors = {
   teacheros: "bg-[#1b2f7d]",
   piccap: "bg-[#a81f45]",
+  xuanno: "bg-[#3d0510]",
   gopark: "bg-[#05603f]",
   vanxequan: "bg-[#b63a0a]",
 };
@@ -109,8 +110,14 @@ const StackCard = ({ project, last, onOpen, t }) => {
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn bg-white text-[#15191f] hover:bg-accent px-4 sm:px-6">
-                {t.common.visit} <LuArrowUpRight aria-hidden="true" />
+              {/* Chưa có trang chạy thật thì nút chính dẫn tới mã nguồn */}
+              <a
+                href={project.link ?? project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn bg-white text-[#15191f] hover:bg-accent px-4 sm:px-6"
+              >
+                {project.link ? t.common.visit : t.common.source} <LuArrowUpRight aria-hidden="true" />
               </a>
               <button
                 type="button"
@@ -120,15 +127,17 @@ const StackCard = ({ project, last, onOpen, t }) => {
               >
                 {t.common.details}
               </button>
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${t.common.source}: ${project.title}`}
-                className="btn w-11 border border-white/40 px-0 text-lg hover:bg-white/15"
-              >
-                <SiGithub aria-hidden="true" />
-              </a>
+              {project.link && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.common.source}: ${project.title}`}
+                  className="btn w-11 border border-white/40 px-0 text-lg hover:bg-white/15"
+                >
+                  <SiGithub aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         </div>

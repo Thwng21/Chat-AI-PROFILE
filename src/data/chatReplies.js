@@ -14,8 +14,8 @@ export const personalities = {
       en: "I'm Phạm Hữu Thân Thương, a Software Engineering graduate from Duy Tan University. I love web development and I'm always looking for what's new in technology.",
     },
     projects: {
-      vi: "Gần đây nhất tôi làm TeacherOS, nền tảng quản lý dạy học, và PicCap, mạng xã hội riêng tư cho bạn thân. Ngoài ra còn có GoPark để đặt bãi đỗ xe, website VanXe Quán và chính trang portfolio này.",
-      en: "Most recently I've been building TeacherOS, a teaching platform, and PicCap, a private social app for close friends. There's also GoPark for booking parking, the VanXe Quán restaurant site and this portfolio.",
+      vi: "Gần đây nhất tôi làm TeacherOS, nền tảng quản lý dạy học, và PicCap, mạng xã hội riêng tư cho bạn thân. Ngoài ra còn có website trung tâm Tiếng Trung Xuân Nở, GoPark để đặt bãi đỗ xe, website VanXe Quán và chính trang portfolio này.",
+      en: "Most recently I've been building TeacherOS, a teaching platform, and PicCap, a private social app for close friends. There's also the Tiếng Trung Xuân Nở language centre site, GoPark for booking parking, the VanXe Quán restaurant site and this portfolio.",
     },
     skills: {
       vi: "Tôi dùng React, Next.js, React Native, Tailwind CSS, Node.js, NestJS, MongoDB và PostgreSQL. Tôi đặc biệt thích làm những giao diện đẹp và mượt mà.",
@@ -141,6 +141,7 @@ const facts = {
 const projectNames = {
   teacheros: ["teacheros", "ttteacher", "teacher os"],
   piccap: ["piccap", "picap", "pic cap"],
+  xuanno: ["xuân nở", "xuan no", "tiếng trung", "chinesecenter", "chinese center", "chinacenter"],
   gopark: ["gopark", "go park"],
   vanxequan: ["vanxe", "vạn xe", "van xe"],
 };
