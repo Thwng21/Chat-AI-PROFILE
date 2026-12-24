@@ -23,14 +23,24 @@
   aside h3 { font-size: 8.5pt; margin: 1.8mm 0 .5mm; }
   aside li { padding-left: 4mm; position: relative; }
   .dots li::before { content: ""; position: absolute; left: 1mm; top: 1.75mm; width: 1mm; height: 1mm; border-radius: 50%; background: #323b4c; }
-  .contact li { padding: 0; margin-bottom: 1mm; }
-  main { position: absolute; left: 75mm; right: 9mm; top: 46mm; }
+  .i { flex: none; width: 3.2mm; height: 3.2mm; fill: #323b4c; }
+  .contact li { padding: 0; margin-bottom: 1mm; display: flex; align-items: center; gap: 1.5mm; }
+  main { position: absolute; left: 81mm; right: 8mm; top: 46mm; }
   main section + section { margin-top: 4.2mm; }
   .row { display: flex; justify-content: space-between; gap: 4mm; font-weight: 700; }
   .row h3 { font-size: 9.2pt; }
   .row span { white-space: nowrap; font-size: 8pt; }
   article + article { margin-top: 2.9mm; }
   article p { margin-top: .4mm; }
+  .row h3 { display: flex; align-items: center; gap: 1.6mm; }
+  .row .i { width: 3.6mm; height: 3.6mm; }
+  /* Đường mốc thời gian bên trái */
+  main section { position: relative; }
+  main section::before { content: ""; position: absolute; left: -7.2mm; top: 7mm; bottom: 0; border-left: .8pt solid #323b4c; }
+  .badge { position: absolute; left: -10.6mm; top: -1mm; width: 7mm; height: 7mm; border-radius: 50%; background: #323b4c; display: flex; align-items: center; justify-content: center; }
+  .badge .i { fill: #fff; width: 3.8mm; height: 3.8mm; }
+  article, main section > .row, main section > h2 + p { position: relative; }
+  article::before, main section > .row::before, main section > h2 + p::before { content: ""; position: absolute; left: -8.1mm; top: 1.4mm; width: 1.8mm; height: 1.8mm; border: .8pt solid #323b4c; border-radius: 50%; background: #fff; }
   b { font-weight: 600; }
 </style>
 </head>
@@ -45,11 +55,11 @@
   <section>
     <h2>CONTACT</h2>
     <ul class="contact">
-      <li>(+84) 903129370</li>
-      <li><a href="mailto:thuong215204@gmail.com">thuong215204@gmail.com</a></li>
-      <li>Da Nang, Viet Nam</li>
-      <li><b>GitHub:</b> <a href="https://github.com/Thwng21">github.com/Thwng21</a></li>
-      <li><b>Portfolio:</b> <a href="https://thuong.vercel.app">thuong.vercel.app</a></li>
+      <li><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M497.39 361.8l-112-48a24 24 0 0 0-28 6.9l-49.6 60.6A370.66 370.66 0 0 1 130.6 204.11l60.6-49.6a23.94 23.94 0 0 0 6.9-28l-48-112A24.16 24.16 0 0 0 122.6.61l-104 24A24 24 0 0 0 0 48c0 256.5 207.9 464 464 464a24 24 0 0 0 23.4-18.6l24-104a24.29 24.29 0 0 0-14.01-27.6z"></path></svg>(+84) 903129370</li>
+      <li><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"></path></svg><a href="mailto:thuong215204@gmail.com">thuong215204@gmail.com</a></li>
+      <li><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 384 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg>Da Nang, Viet Nam</li>
+      <li><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 496 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M336.5 160C322 70.7 287.8 8 248 8s-74 62.7-88.5 152h177zM152 256c0 22.2 1.2 43.5 3.3 64h185.3c2.1-20.5 3.3-41.8 3.3-64s-1.2-43.5-3.3-64H155.3c-2.1 20.5-3.3 41.8-3.3 64zm324.7-96c-28.6-67.9-86.5-120.4-158-141.6 24.4 33.8 41.2 84.7 50 141.6h108zM177.2 18.4C105.8 39.6 47.8 92.1 19.3 160h108c8.7-56.9 25.5-107.8 49.9-141.6zM487.4 192H372.7c2.1 21 3.3 42.5 3.3 64s-1.2 43-3.3 64h114.6c5.5-20.5 8.6-41.8 8.6-64s-3.1-43.5-8.5-64zM120 256c0-21.5 1.2-43 3.3-64H8.6C3.2 212.5 0 233.8 0 256s3.2 43.5 8.6 64h114.6c-2-21-3.2-42.5-3.2-64zm39.5 96c14.5 89.3 48.7 152 88.5 152s74-62.7 88.5-152h-177zm159.3 141.6c71.4-21.2 129.4-73.7 158-141.6h-108c-8.8 56.9-25.6 107.8-50 141.6zM19.3 352c28.6 67.9 86.5 120.4 158 141.6-24.4-33.8-41.2-84.7-50-141.6h-108z"></path></svg><b>GitHub:</b> <a href="https://github.com/Thwng21">github.com/Thwng21</a></li>
+      <li><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 496 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M336.5 160C322 70.7 287.8 8 248 8s-74 62.7-88.5 152h177zM152 256c0 22.2 1.2 43.5 3.3 64h185.3c2.1-20.5 3.3-41.8 3.3-64s-1.2-43.5-3.3-64H155.3c-2.1 20.5-3.3 41.8-3.3 64zm324.7-96c-28.6-67.9-86.5-120.4-158-141.6 24.4 33.8 41.2 84.7 50 141.6h108zM177.2 18.4C105.8 39.6 47.8 92.1 19.3 160h108c8.7-56.9 25.5-107.8 49.9-141.6zM487.4 192H372.7c2.1 21 3.3 42.5 3.3 64s-1.2 43-3.3 64h114.6c5.5-20.5 8.6-41.8 8.6-64s-3.1-43.5-8.5-64zM120 256c0-21.5 1.2-43 3.3-64H8.6C3.2 212.5 0 233.8 0 256s3.2 43.5 8.6 64h114.6c-2-21-3.2-42.5-3.2-64zm39.5 96c14.5 89.3 48.7 152 88.5 152s74-62.7 88.5-152h-177zm159.3 141.6c71.4-21.2 129.4-73.7 158-141.6h-108c-8.8 56.9-25.6 107.8-50 141.6zM19.3 352c28.6 67.9 86.5 120.4 158 141.6-24.4-33.8-41.2-84.7-50-141.6h-108z"></path></svg><b>Portfolio:</b> <a href="https://thuong.vercel.app">thuong.vercel.app</a></li>
     </ul>
   </section>
   <section>
@@ -97,11 +107,13 @@
 
 <main>
   <section>
+    <span class="badge"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg></span>
     <h2>PROFILE</h2>
     <p>Software Engineering graduate (June 2026). I have built web and mobile projects on my own and in a team of 4, using React, NextJS, Node.js, NestJS, PostgreSQL and MongoDB. My experience so far comes from university and personal projects. I am most interested in backend development.</p>
   </section>
 
   <section>
+    <span class="badge"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M622.34 153.2L343.4 67.5c-15.2-4.67-31.6-4.67-46.79 0L17.66 153.2c-23.54 7.23-23.54 38.36 0 45.59l48.63 14.94c-10.67 13.19-17.23 29.28-17.88 46.9C38.78 266.15 32 276.11 32 288c0 10.78 5.68 19.85 13.86 25.65L20.33 428.53C18.11 438.52 25.71 448 35.94 448h56.11c10.24 0 17.84-9.48 15.62-19.47L82.14 313.65C90.32 307.85 96 298.78 96 288c0-11.57-6.47-21.25-15.66-26.87.76-15.02 8.44-28.3 20.69-36.72L296.6 284.5c9.06 2.78 26.44 6.25 46.79 0l278.95-85.7c23.55-7.24 23.55-38.36 0-45.6zM352.79 315.09c-28.53 8.76-52.84 3.92-65.59 0l-145.02-44.55L128 384c0 35.35 85.96 64 192 64s192-28.65 192-64l-14.18-113.47-145.03 44.56z"></path></svg></span>
     <h2>EDUCATION</h2>
     <div class="row"><h3>Bachelor of Software Engineering</h3><span>2022 - 6/2026</span></div>
     <p>School of Information Technology | Duy Tan University</p>
@@ -109,45 +121,46 @@
   </section>
 
   <section>
+    <span class="badge"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M320 336c0 8.84-7.16 16-16 16h-96c-8.84 0-16-7.16-16-16v-48H0v144c0 25.6 22.4 48 48 48h416c25.6 0 48-22.4 48-48V288H320v48zm144-208h-80V80c0-25.6-22.4-48-48-48H176c-25.6 0-48 22.4-48 48v48H48c-25.6 0-48 22.4-48 48v80h512v-80c0-25.6-22.4-48-48-48zm-144 0H192V96h128v32z"></path></svg></span>
     <h2>MY PROJECTS</h2>
 
     <article>
-      <div class="row"><h3>TeacherOS (TTTeacher)</h3><span>12/2026 - PRESENT</span></div>
+      <div class="row"><h3><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg>TeacherOS (TTTeacher)</h3><span>12/2026 - PRESENT</span></div>
       <p>Web app for teachers to manage schedules, lesson plans, classes, attendance, assignments and grades. Students have their own portal. Includes role-based access and unit tests for the API.</p>
       <p><b>Personal project.</b> NextJS, NestJS, TypeScript, PostgreSQL, Prisma, TailwindCSS</p>
       <p><a href="https://ttteacher.vercel.app">ttteacher.vercel.app</a> | <a href="https://github.com/Thwng21/TeacherSystem">github.com/Thwng21/TeacherSystem</a></p>
     </article>
 
     <article>
-      <div class="row"><h3>PicCap</h3><span>11/2026 - PRESENT</span></div>
+      <div class="row"><h3><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg>PicCap</h3><span>11/2026 - PRESENT</span></div>
       <p>App for sharing photos, videos and voice notes with close friends, with chat, video calls and two-factor login. One Expo codebase for mobile and web, with a separate REST and WebSocket API.</p>
       <p><b>Personal project.</b> React Native, Expo, NestJS, PostgreSQL, Drizzle, WebSocket, WebRTC</p>
       <p><a href="https://piccap.vercel.app">piccap.vercel.app</a> | <a href="https://github.com/Thwng21/PicCap">github.com/Thwng21/PicCap</a></p>
     </article>
 
     <article>
-      <div class="row"><h3>Chinese Language Centre Website</h3><span>12/2026</span></div>
+      <div class="row"><h3><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg>Chinese Language Centre Website</h3><span>12/2026</span></div>
       <p>Website in Vietnamese, English and Chinese with courses, class schedule, sign-up form and character writing practice. An admin page lets staff edit content and reply to messages.</p>
       <p><b>Personal project.</b> NextJS, React, MongoDB</p>
       <p><a href="https://github.com/Thwng21/chinacenter">github.com/Thwng21/chinacenter</a></p>
     </article>
 
     <article>
-      <div class="row"><h3>TTLive</h3><span>01/2026 - 02/2026</span></div>
+      <div class="row"><h3><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg>TTLive</h3><span>01/2026 - 02/2026</span></div>
       <p>Web app that randomly matches two users for a video chat, with text messages, friends and a simple post feed.</p>
       <p><b>Personal project.</b> NextJS, NestJS, MongoDB, Socket.IO, WebRTC</p>
       <p><a href="https://ttlive-kappa.vercel.app/vi">ttlive-kappa.vercel.app</a> | <a href="https://github.com/Thwng21/TTlive_FE">github.com/Thwng21/TTlive_FE</a>, <a href="https://github.com/Thwng21/TTlive_BE">TTlive_BE</a></p>
     </article>
 
     <article>
-      <div class="row"><h3>MyStore (VanXe Quan)</h3><span>11/2025 - 12/2025</span></div>
+      <div class="row"><h3><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg>MyStore (VanXe Quan)</h3><span>11/2025 - 12/2025</span></div>
       <p>Restaurant website with a menu, table reservation, and admin pages for managing dishes and tables.</p>
       <p><b>Personal project.</b> NextJS, ThreeJS, ExpressJS, MongoDB</p>
       <p><a href="https://vanxequan.vercel.app">vanxequan.vercel.app</a> | <a href="https://github.com/Thwng21/MyStore">github.com/Thwng21/MyStore</a></p>
     </article>
 
     <article>
-      <div class="row"><h3>GoPark</h3><span>7/2025 - 12/2025</span></div>
+      <div class="row"><h3><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" class="i" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M96 224c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm448 0c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm32 32h-64c-17.6 0-33.5 7.1-45.1 18.6 40.3 22.1 68.9 62 75.1 109.4h66c17.7 0 32-14.3 32-32v-32c0-35.3-28.7-64-64-64zm-256 0c61.9 0 112-50.1 112-112S381.9 32 320 32 208 82.1 208 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C179.6 288 128 339.6 128 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zm-223.7-13.4C161.5 263.1 145.6 256 128 256H64c-35.3 0-64 28.7-64 64v32c0 17.7 14.3 32 32 32h65.9c6.3-47.4 34.9-87.3 75.2-109.4z"></path></svg>GoPark</h3><span>7/2025 - 12/2025</span></div>
       <p>Parking reservation web app with parking search on a map, booking, payment and an AI chat assistant. I worked mainly on the frontend: parking search, booking and vehicle pages, login, and the owner and admin pages.</p>
       <p><b>Team of 4.</b> NextJS, ThreeJS, TailwindCSS, ExpressJS, MongoDB</p>
       <p><a href="https://gopark.id.vn">gopark.id.vn</a> | <a href="https://github.com/boonboww/GoPark-FE">github.com/boonboww/GoPark-FE</a>, <a href="https://github.com/CriskunVN/GoPark-BE">CriskunVN/GoPark-BE</a></p>
