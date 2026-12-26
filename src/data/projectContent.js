@@ -1,7 +1,7 @@
 // Nội dung chữ, dùng chung cho giao diện và trợ lý AI (api/chat.js). Ảnh nằm ở projects.js.
 const solo = { vi: "Dự án cá nhân", en: "Solo project" };
 
-// Năm dự án đầu hiển thị dạng thẻ lớn, các dự án còn lại nằm trong danh sách bên dưới.
+// Sáu dự án đầu hiển thị dạng thẻ lớn, các dự án còn lại nằm trong danh sách bên dưới.
 // highlights: ba ý ngắn hiện ngay trên thẻ. phones: ảnh chụp dọc từ điện thoại.
 export const projectContent = [
   {
@@ -40,6 +40,44 @@ export const projectContent = [
         "Assignments, grading and learning statistics",
         "Review games and a Scratch practice room",
         "Separate roles for teachers, students and admins",
+      ],
+    },
+  },
+  {
+    id: "ttlive",
+    title: "TTLive",
+    team: solo,
+    summary: {
+      vi: "Web gặp người lạ ngẫu nhiên để nhắn tin và gọi video, hợp thì kết bạn để giữ liên lạc.",
+      en: "A web app that matches you with a random stranger to text or video chat, and lets you stay in touch as friends.",
+    },
+    description: {
+      vi: "TTLive ghép hai người đang chờ, ưu tiên người khác giới và ở cùng khu vực, rồi mở phòng nhắn tin và gọi video. Hình và tiếng đi thẳng giữa hai trình duyệt qua WebRTC, còn máy chủ NestJS lo hàng chờ, tin nhắn và xác thực. Hai bên cùng đồng ý thì thành bạn bè, có thể nhắn tin riêng và gọi cho nhau. Người dùng cũng có thể chặn và báo cáo.",
+      en: "TTLive pairs two people from a waiting queue, favouring the opposite gender and the same area, then opens a room for text and video. Video and audio go directly between the two browsers over WebRTC, while a NestJS server handles the queue, messages and authentication. When both agree they become friends who can message and call each other. People can also block and report.",
+    },
+    period: { vi: "2026", en: "2026" },
+    github: "https://github.com/Thwng21/TTLIVE",
+    tech: ["Next.js 16", "NestJS 11", "TypeScript", "MongoDB", "Socket.IO", "WebRTC", "Tailwind CSS 4"],
+    highlights: {
+      vi: ["Ghép đôi theo giới tính và khu vực", "Gọi video trực tiếp bằng WebRTC", "Giao diện Việt, Anh và Trung"],
+      en: ["Matching by gender and area", "Direct video calls over WebRTC", "Vietnamese, English and Chinese"],
+    },
+    features: {
+      vi: [
+        "Ghép đôi ngẫu nhiên, chuyển người bất cứ lúc nào",
+        "Gửi chữ, ảnh, video và tin nhắn thoại",
+        "Bật, tắt camera và mic ngay trong cuộc trò chuyện",
+        "Kết bạn, nhắn tin riêng có lưu lịch sử, gọi thoại và gọi video",
+        "Bảng tin có ảnh, lượt thích, bình luận và chia sẻ",
+        "Chặn và báo cáo, người đã chặn không được ghép lại",
+      ],
+      en: [
+        "Random matching, with the option to move on at any time",
+        "Text, photos, videos and voice messages",
+        "Camera and mic can be switched on or off mid-conversation",
+        "Friends, private messages with history, voice and video calls",
+        "A feed with photos, likes, comments and shares",
+        "Block and report, with blocked people never matched again",
       ],
     },
   },

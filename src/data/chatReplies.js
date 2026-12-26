@@ -14,8 +14,8 @@ export const personalities = {
       en: "I'm Phạm Hữu Thân Thương, a Software Engineering graduate from Duy Tan University. I love web development and I'm always looking for what's new in technology.",
     },
     projects: {
-      vi: "Gần đây nhất tôi làm TeacherOS, nền tảng quản lý dạy học, và PicCap, mạng xã hội riêng tư cho bạn thân. Ngoài ra còn có website trung tâm tiếng Trung, GoPark để đặt bãi đỗ xe, website VanXe Quán và chính trang portfolio này.",
-      en: "Most recently I've been building TeacherOS, a teaching platform, and PicCap, a private social app for close friends. There's also a Chinese language centre website, GoPark for booking parking, the VanXe Quán restaurant site and this portfolio.",
+      vi: "Gần đây nhất tôi làm TeacherOS, nền tảng quản lý dạy học, PicCap, mạng xã hội riêng tư cho bạn thân, và TTLive, web gặp người lạ qua tin nhắn và video. Ngoài ra còn có website trung tâm tiếng Trung, GoPark để đặt bãi đỗ xe, website VanXe Quán và chính trang portfolio này.",
+      en: "Most recently I've been building TeacherOS, a teaching platform, PicCap, a private social app for close friends, and TTLive, where strangers meet over text and video. There's also a Chinese language centre website, GoPark for booking parking, the VanXe Quán restaurant site and this portfolio.",
     },
     skills: {
       vi: "Tôi dùng React, Next.js, React Native, Tailwind CSS, Node.js, NestJS, MongoDB và PostgreSQL. Tôi đặc biệt thích làm những giao diện đẹp và mượt mà.",
@@ -80,8 +80,8 @@ export const personalities = {
       en: "I'm a full-stack developer focused on modern web technology, especially the React and Node.js ecosystems.",
     },
     projects: {
-      vi: "TeacherOS dùng Next.js 15, NestJS 11, PostgreSQL và Prisma trong một monorepo. PicCap dùng Expo cho iOS, Android và web, cùng API NestJS 12, Drizzle và WebSocket. Trang portfolio này dùng Vite, React 19, Tailwind CSS và Three.js.",
-      en: "TeacherOS uses Next.js 15, NestJS 11, PostgreSQL and Prisma in a monorepo. PicCap uses Expo for iOS, Android and web, with a NestJS 12 API, Drizzle and WebSocket. This portfolio uses Vite, React 19, Tailwind CSS and Three.js.",
+      vi: "TeacherOS dùng Next.js 15, NestJS 11, PostgreSQL và Prisma trong một monorepo. PicCap dùng Expo cho iOS, Android và web, cùng API NestJS 12, Drizzle và WebSocket. TTLive dùng Next.js 16, NestJS 11, MongoDB, Socket.IO và WebRTC. Trang portfolio này dùng Vite, React 19, Tailwind CSS và Three.js.",
+      en: "TeacherOS uses Next.js 15, NestJS 11, PostgreSQL and Prisma in a monorepo. PicCap uses Expo for iOS, Android and web, with a NestJS 12 API, Drizzle and WebSocket. TTLive uses Next.js 16, NestJS 11, MongoDB, Socket.IO and WebRTC. This portfolio uses Vite, React 19, Tailwind CSS and Three.js.",
     },
     skills: {
       vi: "Frontend: React, Next.js, React Native, Tailwind CSS, Three.js. Backend: Node.js, Express, NestJS, .NET. Dữ liệu: MongoDB, PostgreSQL, MySQL. Công cụ: Git, Postman, Supabase, Vercel, Render, Railway.",
@@ -140,6 +140,7 @@ const facts = {
 // Hỏi đích danh một dự án thì trả lời bằng mô tả của dự án đó
 const projectNames = {
   teacheros: ["teacheros", "ttteacher", "teacher os"],
+  ttlive: ["ttlive", "tt live", "người lạ", "stranger"],
   piccap: ["piccap", "picap", "pic cap"],
   xuanno: ["tiếng trung", "chinese language", "chinesecenter", "chinese center", "chinacenter"],
   gopark: ["gopark", "go park"],
