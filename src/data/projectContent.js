@@ -174,6 +174,7 @@ export const projectContent = [
       en: "A website for a Chinese language centre that presents courses, class schedules and the HSK path in Vietnamese, English and Chinese. Visitors can practise Chinese characters stroke by stroke, listen to pronunciation, sign up for a class and message the centre for advice. Staff edit text, images, courses and schedules and reply to visitors from the admin area.",
     },
     period: "12/2026",
+    link: "https://xnchinacenter.vercel.app",
     github: "https://github.com/Thwng21/chinacenter",
     tech: ["Next.js 16", "React 19", "MongoDB", "Redis", "CSS"],
     highlights: {
