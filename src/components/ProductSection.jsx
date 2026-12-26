@@ -7,11 +7,12 @@ import { projects as source } from "../data/projects";
 import { useText } from "../i18n/language";
 import { ui } from "../i18n/ui";
 
-const SHOWCASE = 6;
+const SHOWCASE = 7;
 
 // Màu lấy từ chính thương hiệu của từng dự án
 const cardColors = {
   teacheros: "bg-[#1b2f7d]",
+  gwouthfit: "bg-[#475057]",
   ttlive: "bg-[#5a5800]",
   piccap: "bg-[#a81f45]",
   xuanno: "bg-[#3d0510]",

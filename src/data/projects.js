@@ -1,6 +1,10 @@
 import teacher1 from "../assets/web/teacheros-1.webp";
 import teacher2 from "../assets/web/teacheros-2.webp";
 import teacher3 from "../assets/web/teacheros-3.webp";
+import gwouthfit1 from "../assets/web/gwouthfit-1.webp";
+import gwouthfit2 from "../assets/web/gwouthfit-2.webp";
+import gwouthfit3 from "../assets/web/gwouthfit-3.webp";
+import gwouthfit4 from "../assets/web/gwouthfit-4.webp";
 import ttlive1 from "../assets/web/ttlive-1.webp";
 import ttlive2 from "../assets/web/ttlive-2.webp";
 import ttlive3 from "../assets/web/ttlive-3.webp";
@@ -24,6 +28,7 @@ import { projectContent } from "./projectContent";
 
 const images = {
   teacheros: [teacher1, teacher2, teacher3],
+  gwouthfit: [gwouthfit1, gwouthfit2, gwouthfit3, gwouthfit4],
   ttlive: [ttlive1, ttlive3, ttlive4, ttlive2],
   piccap: [piccap1, piccap2, piccap3, piccap4],
   xuanno: [xuanno1, xuanno2, xuanno3, xuanno4],

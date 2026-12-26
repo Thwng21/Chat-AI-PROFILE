@@ -1,7 +1,7 @@
 // Nội dung chữ, dùng chung cho giao diện và trợ lý AI (api/chat.js). Ảnh nằm ở projects.js.
 const solo = { vi: "Dự án cá nhân", en: "Solo project" };
 
-// Sáu dự án đầu hiển thị dạng thẻ lớn, các dự án còn lại nằm trong danh sách bên dưới.
+// Bảy dự án đầu hiển thị dạng thẻ lớn, các dự án còn lại nằm trong danh sách bên dưới.
 // highlights: ba ý ngắn hiện ngay trên thẻ. phones: ảnh chụp dọc từ điện thoại.
 export const projectContent = [
   {
@@ -40,6 +40,44 @@ export const projectContent = [
         "Assignments, grading and learning statistics",
         "Review games and a Scratch practice room",
         "Separate roles for teachers, students and admins",
+      ],
+    },
+  },
+  {
+    id: "gwouthfit",
+    title: "GwouthFit",
+    team: solo,
+    summary: {
+      vi: "Nhật ký tập luyện cho người tập tạ: lịch tập, từng hiệp, số đo, bữa ăn và ảnh cơ thể trong một nơi.",
+      en: "A training diary for lifters that keeps workouts, sets, measurements, meals and progress photos in one place.",
+    },
+    description: {
+      vi: "GwouthFit theo người tập từ lúc lên lịch tới lúc đặt tạ xuống. Mỗi buổi tập hiện thành một thanh đòn, xong bài nào thì lắp bánh tạ bài đó. Trong buổi tập, ứng dụng nhắc mức tạ lần trước, tính bánh cần lắp mỗi bên và đếm giờ nghỉ giữa hiệp. Số đo, dinh dưỡng và ảnh được lưu theo ngày để xem lại bằng biểu đồ và thanh trượt so sánh trước, sau.",
+      en: "GwouthFit follows a lifter from planning a session to putting the bar down. Each workout appears as a barbell, and finishing an exercise loads its plate. During a session the app shows last time's weight, works out the plates for each side and times the rest between sets. Measurements, nutrition and photos are saved by day, then reviewed with charts and a before and after slider.",
+    },
+    period: { vi: "2026", en: "2026" },
+    github: "https://github.com/Thwng21/Fitness",
+    tech: ["Next.js 16", "NestJS 11", "TypeScript", "PostgreSQL", "TypeORM", "Supabase", "Tailwind CSS 4"],
+    highlights: {
+      vi: ["Đếm từng hiệp, có đồng hồ nghỉ", "So ảnh trước và sau bằng thanh trượt", "Biểu đồ và kỷ lục cá nhân"],
+      en: ["Set-by-set tracking with a rest timer", "Before and after photo slider", "Charts and personal records"],
+    },
+    features: {
+      vi: [
+        "Lịch tháng với vòng tiến độ từng ngày, lên lịch từ giáo án",
+        "Giáo án gợi ý và giáo án tự tạo, kèm ghi chú và video kỹ thuật",
+        "Nhắc mức tạ lần trước và tính bánh tạ cần lắp mỗi bên",
+        "Số đo, BMI, calo, đạm, bột, béo và nước cho từng ngày",
+        "Chụp ảnh hẹn giờ, chụp liên tiếp và so sánh hai ngày bất kỳ",
+        "Dữ liệu tách riêng theo tài khoản, tải về hoặc xóa hẳn được",
+      ],
+      en: [
+        "A month calendar with daily progress rings, planned from templates",
+        "Starter and custom programmes with form notes and videos",
+        "Last time's weight and the plates to load on each side",
+        "Measurements, BMI, calories, macros and water for any day",
+        "Timed and burst photos, with any two days compared side by side",
+        "Private data per account that can be exported or fully deleted",
       ],
     },
   },

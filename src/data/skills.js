@@ -23,7 +23,7 @@ export const skillStages = [
       { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "Three.js", icon: SiThreedotjs },
     ],
-    usedIn: "TeacherOS, TTLive, PicCap, GoPark, VanXe Quán",
+    usedIn: "TeacherOS, GwouthFit, TTLive, PicCap, GoPark, VanXe Quán",
   },
   {
     id: "backend",
@@ -38,7 +38,7 @@ export const skillStages = [
       { name: "MongoDB", icon: SiMongodb },
       { name: "MySQL", icon: SiMysql },
     ],
-    usedIn: "TeacherOS, TTLive, PicCap, GoPark, VanXe Quán",
+    usedIn: "TeacherOS, GwouthFit, TTLive, PicCap, GoPark, VanXe Quán",
   },
   {
     id: "tools",
